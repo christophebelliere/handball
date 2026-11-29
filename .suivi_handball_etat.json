@@ -217,9 +217,9 @@
  },
  "SeniorF Belbeuf|2691160": {
   "date": "2026-11-28",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "24",
+  "score_ext": "22",
   "domicile": "CJ DOUDEVILLE 1",
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
