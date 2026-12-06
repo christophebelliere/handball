@@ -57,9 +57,9 @@
  },
  "U13M Bonsecours|2756501": {
   "date": "2026-12-05",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "14",
+  "score_ext": "17",
   "domicile": "E BONSECOURS/BELBEUF",
   "exterieur": "GCO BIHOREL 2"
  },
