@@ -1,14 +1,22 @@
 name: Collecte FFHandball
 
-# Toutes les 3 h, par deux planificateurs independants :
+# Toutes les 3 h, par le Worker Cloudflare « declencheur » :
 #
-#   01:17 UTC  cron GitHub            -> 03:17 a Paris en hiver
 #   01:42 UTC  Worker « declencheur » -> 03:42 a Paris en hiver
+#   04:42 UTC  Worker « declencheur » -> 06:42 a Paris en hiver
+#   ...
 #
-# GitHub decale ou oublie parfois ses declenchements aux heures de pointe ; le
-# Worker Cloudflare, lui, part a l heure dite. Les deux existent volontairement :
-# une collecte a moins de 2 h fait sauter la suivante (job « fraicheur »), donc
-# le doublon ne coute rien et le trou de GitHub est comble.
+# GitHub ne garde qu un filet de securite, un passage par jour a 06:17 UTC. Le
+# job « fraicheur » le laisse sortir en quelques secondes quand le Worker a
+# collecte a 04:42 (donnees de moins de 2 h) ; il ne collecte donc que si le
+# Worker a manque son tour.
+#
+# GitHub tournait aussi toutes les 3 h. Ses declenchements arrivent souvent en
+# retard (01:55 au lieu de 01:17, 22:43 au lieu de 22:17) et tombaient parfois
+# pendant une collecte Cloudflare : l enregistrement de l etat perdait alors la
+# course, le run passait au rouge et envoyait un mail d echec — alors que la page
+# etait deja publiee. Un seul passage quotidien supprime ce chevauchement, tout
+# en gardant un filet si le Worker disparait ou se met en pause.
 #
 # Le samedi, le Worker ajoute un passage toutes les 30 min de 10 h a 22 h 37 UTC.
 # Seuls ceux qui tombent entre 12 h et minuit, heure de Paris, collectent vraiment
@@ -20,8 +28,10 @@ on:
         description: "Collecter meme si les donnees en ligne sont recentes"
         type: boolean
         default: false
+  # Filet de securite : un seul passage par jour, entre deux collectes du Worker
+  # (04:42 et 07:42). S il ne fait rien, il reussit quand meme et n alerte pas.
   schedule:
-    - cron: "17 1,4,7,10,13,16,19,22 * * *"
+    - cron: "17 6 * * *"
   # Un push de code publie tout de suite : sans ce declencheur, une correction
   # attendait la collecte suivante (jusqu'a 3 h) avant d'etre en ligne. Les
   # commits d'etat faits par le workflow ne relancent rien, seules les donnees
@@ -177,17 +187,62 @@ jobs:
             --commit-dirty=true
 
       - name: Sauvegarde des donnees dans le depot
+        # Deux collectes peuvent encore se chevaucher (filet GitHub en retard,
+        # partir manuel pendant une collecte Cloudflare). La seconde poussait
+        # alors un commit en retard : le push etait refuse et le run passait au
+        # rouge, alors que la page etait deja publiee. On repart donc de la
+        # version distante et on reapplique notre etat, qui est le plus recent ;
+        # si cela echoue encore, on avertit sans faire echouer le run.
         run: |
-          set -euo pipefail
+          # Aucune commande ne doit faire echouer cette etape : elle ne sert
+          # qu'a archiver l'etat, la page et les donnees sont deja en ligne.
+          set -uo pipefail
           git config user.name "collecte-ffhb"
           git config user.email "collecte@users.noreply.github.com"
-          git add -A .suivi_handball_etat.json logos
-          if git diff --staged --quiet; then
-            echo "Aucun changement de donnees."
+
+          etat=$(mktemp) || exit 0
+          if ! cp .suivi_handball_etat.json "$etat"; then
+            echo "::warning::Etat de suivi illisible ; rien a sauvegarder."
             exit 0
           fi
-          git commit -m "Etat de suivi $(date -u '+%Y-%m-%d %H:%M') UTC"
-          git push
+          message="Etat de suivi $(date -u '+%Y-%m-%d %H:%M') UTC"
+
+          sauver() {
+            git add -A .suivi_handball_etat.json logos || return 1
+            if git diff --staged --quiet; then
+              echo "Aucun changement de donnees."
+              return 0
+            fi
+            git commit -q -m "$message" || return 1
+            git push -q
+          }
+
+          # Cas normal : la version distante n a pas bouge pendant la collecte.
+          if sauver; then
+            echo "Etat sauvegarde."
+            exit 0
+          fi
+
+          # Collision : on repart du depot et on remet notre etat, plus recent.
+          for essai in 1 2 3; do
+            if git fetch -q origin main; then
+              git reset -q --hard origin/main
+              cp "$etat" .suivi_handball_etat.json
+              if sauver; then
+                echo "Etat sauvegarde apres collision (essai $essai)."
+                exit 0
+              fi
+            else
+              echo "Depot distant injoignable (essai $essai)." >&2
+            fi
+            sleep 5
+          done
+
+          # La page, les donnees et le Worker sont deja deployes : cet echec ne
+          # doit pas alerter. La prochaine collecte reconstruira l'etat de toute
+          # facon, seuls les changements de score depuis ce run seront rejoues.
+          echo "::warning::Etat de suivi non sauvegarde ; le site reste publie."
+          exit 0
 
       # ------------------------------------------------- declencheur (Worker)
       # Redeploye a chaque collecte : le cron Cloudflare reste ainsi celui du

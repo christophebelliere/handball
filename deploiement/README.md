@@ -35,8 +35,8 @@ Ne partent jamais en ligne : les scripts `.py`, l'état de suivi
 ## Architecture
 
 ```
-GitHub Actions (toutes les 3 h ; le samedi, toutes les 30 min de 12 h à
-        │        minuit heure de Paris, ou lancement manuel)
+Worker Cloudflare « declencheur » (toutes les 3 h ; le samedi, toutes les 30 min
+        │        de 12 h à minuit heure de Paris) + lancement manuel + push de code
         │  python3 suivi_handball.py
         │  contrôle de cohérence       (échec = rien n'est publié)
         │  deploiement/construire.sh   -> dist/
@@ -98,12 +98,12 @@ seul `deploiement/pages/` part sur Cloudflare. L'optimiseur recompresse les PNG
 
 ## Planification
 
-Deux déclencheurs indépendants, à 25 minutes d'écart :
+Deux déclencheurs, un planificateur et un filet :
 
 | Heure UTC | Déclencheur | Fiabilité |
 |---|---|---|
-| `01:17`, `04:17`, … | `schedule` de GitHub Actions | irrégulière : des exécutions sautent sans prévenir |
 | `01:42`, `04:42`, … | Worker Cloudflare `declencheur` | à l'heure dite |
+| `06:17` | `schedule` de GitHub Actions | filet : ne collecte que si le Worker a manqué son tour |
 
 Le Worker ne collecte rien : son `scheduled()` fait un seul appel à l'API
 GitHub (`workflow_dispatch`) et s'arrête. Ce qui suit reste entièrement dans
@@ -111,9 +111,18 @@ Actions.
 
 Le doublon est neutralisé par le job **`fraicheur`**, exécuté en premier : si
 `matchs.json` en ligne a moins de **2 h**, le workflow s'arrête avant toute
-collecte. Conséquence : le cron GitHub peut rester en secours, et un
+collecte. Conséquence : le passage de `06:17` sort en quelques secondes quand la
+collecte de `04:42` a réussi, et ne collecte que si elle a échoué ; un
 déclenchement manuel accidentel ne relance rien. En cas de doute (site
 injoignable), on collecte — un run de trop vaut mieux qu'une page figée.
+
+GitHub a longtemps planifié la collecte toutes les 3 h, en parallèle du Worker.
+Ses déclenchements arrivent souvent en retard (`01:55` au lieu de `01:17`,
+`22:43` au lieu de `22:17`) et tombaient parfois pendant une collecte Cloudflare :
+l'enregistrement de l'état perdait la course, le run passait au rouge et
+envoyait un mail d'échec, alors que la page était déjà publiée. D'où le passage
+quotidien unique : plus de chevauchement possible, et un filet si le Worker
+disparaît ou se met en pause.
 
 ### Le samedi après-midi et soir
 
@@ -138,9 +147,9 @@ Deux détails qui évitent des surprises :
   rencontre garde le rythme de 3 h — aucun passage inutile en juillet.
 
 Les minutes `:07` et `:37` évitent de doubler le cron de 3 h (`:42`). Ce rythme
-n'existe que côté Cloudflare, qui part à l'heure dite ; le cron GitHub reste le
-filet de sécurité. Si le jeton du Worker venait à expirer, on retomberait
-simplement sur le rythme de 3 h.
+n'existe que côté Cloudflare, qui part à l'heure dite ; si le jeton du Worker
+venait à expirer, le filet quotidien de `06:17` continuerait à mettre la page à
+jour, une fois par jour.
 
 Coût : 24 collectes de plus par samedi de compétition, soit environ 16 minutes
 de runner. Le dépôt est public, les minutes Actions sont illimitées.

@@ -31,6 +31,8 @@ collecte est incomplète (site FFHandball indisponible), rien n'est publié et l
 version en ligne reste intacte.
 
 Cadence : toutes les 3 h, plus un passage toutes les 30 min le samedi après-midi
-quand une équipe joue. Un déclencheur Cloudflare double le planificateur de
-GitHub, dont les exécutions sautent parfois ; un garde-fou de fraîcheur empêche
-les collectes en double. Aucune machine personnelle n'est nécessaire.
+quand une équipe joue. Le planificateur est un déclencheur Cloudflare, qui part à
+l'heure dite là où les exécutions planifiées de GitHub sautent ou arrivent en
+retard ; GitHub ne garde qu'un passage quotidien de secours. Un garde-fou de
+fraîcheur empêche les collectes en double. Aucune machine personnelle n'est
+nécessaire.

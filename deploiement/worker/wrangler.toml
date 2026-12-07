@@ -18,9 +18,10 @@ workers_dev = true
 [observability]
 enabled = true
 
-# Decale de 25 min par rapport au cron GitHub (:17). Les deux existent : GitHub
-# reste en secours, et le garde-fou de fraicheur du workflow fait sauter le
-# second declenchement quand les donnees en ligne ont moins de 2 h.
+# Le Worker est le planificateur principal : toutes les 3 h. Cote GitHub il ne
+# reste qu un passage quotidien de securite (06:17 UTC), que le garde-fou de
+# fraicheur du workflow laisse sortir sans rien faire quand les donnees en ligne
+# ont moins de 2 h : il ne collecte donc que si un passage du Worker a manque.
 #
 # Deuxieme cron, le samedi seulement : toutes les 30 min de 10 h a 22 h 37 UTC.
 # Le job « fraicheur » ne retient que celles qui tombent entre 12 h et minuit
