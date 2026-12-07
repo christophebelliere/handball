@@ -31,8 +31,13 @@ enabled = true
 # Cloudflare, c est lui qui part a l heure dite ; un second planificateur rapide
 # ne ferait que dupliquer des declenchements, avec un run sur deux saute par le
 # garde-fou.
+#
+# Jour de la semaine : Cloudflare numerote 1 = dimanche ... 7 = samedi, alors
+# que le cron classique numerote 0 = dimanche, 6 = samedi. Un « 6 » designait
+# donc vendredi : le rythme rapide partait le vendredi et jamais le samedi.
+# L abreviation evite l ambiguite.
 [triggers]
 crons = [
   "42 1,4,7,10,13,16,19,22 * * *",
-  "7,37 10-22 * * 6",
+  "7,37 10-22 * * SAT",
 ]
