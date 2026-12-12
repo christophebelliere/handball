@@ -233,9 +233,9 @@
  },
  "SeniorF Belbeuf|2691171": {
   "date": "2026-12-12",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "13",
+  "score_ext": "30",
   "domicile": "US STEPHANAISE HB",
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
