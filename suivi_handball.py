@@ -16,10 +16,12 @@ Sortie :
 """
 
 import csv
+import io
 import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from datetime import datetime
 from urllib.error import HTTPError, URLError
@@ -160,6 +162,126 @@ def composant(html, nom):
 def rencontres_de(html):
     a = composant(html, "competitions---rencontre-list")
     return (a or {}).get("rencontres") or []
+
+
+def url_fdm(code, variante=0):
+    """Adresse du PDF de la feuille de match electronique (code de 7 caracteres).
+
+    variante (1 a 127) encode differemment quelques caracteres du nom
+    (W%41GYUIX.pdf) : CloudFront indexe son cache sur l adresse brute, donc
+    cette cle differente contourne le cache de 24 h et sert la version a jour
+    (ou un 404 frais quand la feuille n est pas encore en ligne). variante=0
+    laisse l adresse officielle intacte.
+    """
+    code = str(code or "").strip()
+    if len(code) != 7:
+        return None
+    nom = ""
+    for i, c in enumerate(code):
+        if variante and (variante >> i) & 1:
+            nom += "%%%02X" % ord(c)
+        else:
+            nom += c
+    return "https://fdm.fdme.ffhandball.fr/" + "/".join(code[:4]) + f"/{nom}.pdf"
+
+
+def variante_fraiche():
+    """Variante de 1 a 127 qui change a chaque tranche de 20 minutes."""
+    return int(time.time() // 1200) % 127 + 1
+
+
+def feuille_pdf(m, timeout=25):
+    """Telecharge la feuille de match si elle est en ligne.
+
+    FFHB genere la feuille des que la table la saisit, sans attendre la
+    validation du score : c est elle qu on peut ouvrir le soir du match, alors
+    que la page de la competition affiche encore « a jouer ». Les rencontres a
+    venir repondent 404. Renvoie (adresse verifiee, octets du PDF) ou
+    (None, None).
+    """
+    url = url_fdm(m.get("fdm"), variante_fraiche())
+    if not url:
+        return None, None
+    try:
+        req = Request(url, headers={"User-Agent": UA})
+        with urlopen(req, timeout=timeout) as r:
+            if not (200 <= r.status < 300):
+                return None, None
+            data = r.read()
+    except Exception:
+        return None, None
+    if not data.startswith(b"%PDF"):
+        return None, None
+    return url, data
+
+
+_LECTEUR_PDF = None
+
+
+def _lecteur_pdf():
+    """PdfReader de pypdf, ou None si la bibliotheque n est pas installee."""
+    global _LECTEUR_PDF
+    if _LECTEUR_PDF is None:
+        try:
+            from pypdf import PdfReader
+            _LECTEUR_PDF = PdfReader
+        except Exception:
+            _LECTEUR_PDF = False
+    return _LECTEUR_PDF or None
+
+
+def _nom_comparable(t):
+    """Nom d equipe reduit aux lettres et chiffres (la feuille ecrit parfois
+    « AUFFAY -TOTES » la ou la competition affiche « AUFFAY-TOTES »)."""
+    t = sans_accents(str(t or "")).upper()
+    for a, b in (("Œ", "OE"), ("Æ", "AE"), ("ß", "SS")):
+        t = t.replace(a, b)
+    return re.sub(r"[^A-Z0-9]", "", t)
+
+
+def score_feuille(data, m):
+    """Score final lu sur la premiere page de la feuille de match (PDF).
+
+    La feuille est chiffree AES sans mot de passe utilisateur (impression et
+    extraction autorisees) : pypdf la dechiffre avec un mot de passe vide. La
+    ligne cherchee est celle de l en-tete, « DOMICILE / EXTERIEUR 15 20 ».
+    Les noms des deux equipes sont verifies pour ne jamais attribuer le score
+    d une autre rencontre. Renvoie {"dom": 15, "ext": 20} ou None.
+    """
+    PdfReader = _lecteur_pdf()
+    if not PdfReader:
+        return None
+    try:
+        lecteur = PdfReader(io.BytesIO(data))
+        if lecteur.is_encrypted:
+            lecteur.decrypt("")
+        if not lecteur.pages:
+            return None
+        texte = lecteur.pages[0].extract_text() or ""
+    except Exception:
+        return None
+    attendu = (_nom_comparable(m.get("domicile")),
+               _nom_comparable(m.get("exterieur")))
+    for ligne in texte.splitlines():
+        ligne = re.sub(r"\s+", " ", ligne).strip()
+        mm = re.match(r"^(.+?) / (.+?) (\d{1,3}) (\d{1,3})$", ligne)
+        if not mm:
+            continue
+        dom, ext = _nom_comparable(mm.group(1)), _nom_comparable(mm.group(2))
+        sd, se = int(mm.group(3)), int(mm.group(4))
+        if (dom, ext) != attendu or sd > 150 or se > 150:
+            continue
+        return {"dom": sd, "ext": se}
+    return None
+
+
+def aujourdhui_paris():
+    """Date du jour en heure de Paris (le runner et le Mac sont en UTC)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    except Exception:
+        return datetime.now().date().isoformat()
 
 
 def equipes_de(html):
@@ -605,6 +727,32 @@ def collecter():
             continue
         vus.add(cle)
         uniques.append(m)
+
+    # Feuille de match : FFHB la met en ligne des la saisie de la table, bien
+    # avant de publier le score sur la page de la competition. Pour les
+    # rencontres deja jouees dans les faits mais encore sans score officiel, on
+    # verifie qu elle existe vraiment (le lien ne doit apparaitre que s il mene
+    # quelque part) et on lit son score, affiche en attendant la validation
+    # (les rencontres a venir n ont pas de feuille).
+    jour = aujourdhui_paris()
+    for m in uniques:
+        m["fdm_dispo"] = False
+        m["fdm_url"] = None
+        m["score_provisoire"] = None
+        if m.get("joue") or not m.get("date") or m["date"] > jour:
+            continue
+        url, pdf = feuille_pdf(m)
+        if not url:
+            continue
+        m["fdm_dispo"] = True
+        m["fdm_url"] = url
+        provisoire = score_feuille(pdf, m)
+        if provisoire:
+            m["score_provisoire"] = provisoire
+            print(f"    feuille {m.get('fdm')} : score provisoire "
+                  f"{provisoire['dom']}-{provisoire['ext']} "
+                  f"({m['domicile']} / {m['exterieur']})")
+
     return uniques
 
 
@@ -621,8 +769,11 @@ def quand(m):
 
 
 def resultat(m):
-    """Score officiel, ou code FFHB (FO = forfait, PE = penalite, ...)."""
+    """Score officiel, code FFHB (FO, PE, ...), ou score provisoire de la feuille."""
     if not m.get("joue"):
+        sp = m.get("score_provisoire")
+        if sp:
+            return f"{sp['dom']}-{sp['ext']} (provisoire)"
         return "a jouer"
     return f"{m['score_dom']}-{m['score_ext']}"
 
@@ -653,7 +804,11 @@ def afficher(matchs):
         if not avenir:
             print("     (aucun)")
         for m in avenir:
-            print(f"  {quand(m)}  J{m['journee']:<2}  {m['domicile']} / {m['exterieur']:<34} [{libelle_competition(m)}]")
+            suffixe = ""
+            sp = m.get("score_provisoire")
+            if sp:
+                suffixe = f"  -> {sp['dom']}-{sp['ext']} (provisoire, feuille en ligne)"
+            print(f"  {quand(m)}  J{m['journee']:<2}  {m['domicile']} / {m['exterieur']:<34} [{libelle_competition(m)}]{suffixe}")
 
         print("  -- JOUES --")
         if not joues:
@@ -666,12 +821,17 @@ def afficher(matchs):
 def exporter_csv(matchs):
     cols = ["equipe", "date", "heure", "journee", "domicile", "exterieur",
             "score_dom", "score_ext", "score_valide", "joue",
+            "score_provisoire", "fdm", "fdm_dispo",
             "competition", "poule", "phase", "id", "url"]
     with open(FICHIER_CSV, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         for m in sorted(matchs, key=lambda x: (x["equipe"], tri(x))):
-            w.writerow(m)
+            ligne = dict(m)
+            sp = m.get("score_provisoire")
+            ligne["score_provisoire"] = f"{sp['dom']}-{sp['ext']}" if sp else ""
+            ligne["fdm_dispo"] = "oui" if m.get("fdm_dispo") else ""
+            w.writerow(ligne)
     print(f"\nCSV  : {FICHIER_CSV}")
 
 
@@ -705,6 +865,11 @@ def exporter_json(matchs):
                     "poule": m.get("poule"),
                     "url": m["url"],
                     "fdm": m.get("fdm"),
+                    "fdm_dispo": bool(m.get("fdm_dispo")),
+                    # Adresse verifiee (hors cache CloudFront) et score lu sur
+                    # la feuille de match avant validation par la federation.
+                    "fdm_url": m.get("fdm_url"),
+                    "score_provisoire": m.get("score_provisoire"),
                     "logo_dom": logo_local(m.get("logo_dom")),
                     "logo_ext": logo_local(m.get("logo_ext")),
                 }

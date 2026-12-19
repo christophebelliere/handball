@@ -303,12 +303,26 @@ tr[hidden]{display:none}
 
 .score{
   display:inline-block;min-width:78px;padding:7px 12px;border-radius:8px;
-  border:1px solid #3a3d48;background:#101116;
+  border:1px solid #3a3d48;background:#101116;text-align:center;
   font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em;
 }
 .score.avenir{border-style:dashed;border-color:#3f4350;color:var(--muted);font-weight:600}
 .score.code{border-color:rgba(251,191,36,.55);color:var(--warn)}
 .score.code small{display:block;font-size:.56rem;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-top:2px}
+/* Score lu sur la feuille de match, avant la validation par la federation. */
+.score.provisoire{border-style:dashed;border-color:rgba(251,191,36,.55);color:var(--warn)}
+.score.provisoire small{display:block;font-size:.56rem;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-top:2px}
+/* Case score cliquable : meme boite, plus une fleche discrete a l'interieur.
+   Padding et fleche resserres pour que la colonne score garde sa largeur :
+   un nom d equipe long a cote ne doit pas passer a la troncature. */
+.lien-fdm{position:relative;display:inline-block;text-decoration:none}
+.lien-fdm .score{padding-left:9px;padding-right:9px}
+/* Fleche posee dans la marge droite de la boite : elle ne prend aucune largeur,
+   la colonne score reste identique et les noms d equipe ne sont pas tronques. */
+.lien-fdm .fleche{position:absolute;right:2px;top:50%;transform:translateY(-50%);
+  font-size:.55rem;line-height:1;color:var(--muted)}
+.lien-fdm:hover .score{border-color:#4a5163;color:#fff}
+.lien-fdm:hover .fleche{color:#fff}
 
 /* ---------- classement ---------- */
 h3.h3{
@@ -557,6 +571,22 @@ document.querySelectorAll('.panel').forEach(function(p){
 
 # ------------------------------------------------------------------ rendu
 
+def score_provisoire(m):
+    """(dom, ext) lu sur la feuille de match, ou None."""
+    sp = m.get("score_provisoire")
+    if not isinstance(sp, dict):
+        return None
+    try:
+        return int(sp["dom"]), int(sp["ext"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def boite_score_provisoire(prov):
+    return (f'<span class="score provisoire">{prov[0]}&nbsp;:&nbsp;{prov[1]}'
+            '<small>provisoire</small></span>')
+
+
 def ligne_match(m, club):
     cote = notre_cote(m, club)
     filtre = filtre_de(m)
@@ -572,15 +602,22 @@ def ligne_match(m, club):
     ext = (f'{badge(m["exterieur"], m.get("logo_ext"))}<span class="nom" title="{m["exterieur"]}">'
            f'{m["exterieur"]}</span>')
 
+    prov = None if m["joue"] else score_provisoire(m)
     if m["joue"]:
         valeur = f'{m["score_dom"]}&nbsp;:&nbsp;{m["score_ext"]}'
         cls = "score" if m.get("score_valide", True) else "score code"
         note = "" if m.get("score_valide", True) else "<small>code FFHB</small>"
         box = f'<span class="{cls}">{valeur}{note}</span>'
         etat = "joue"
+    elif prov:
+        # Match joue, score pas encore valide : il rejoint les resultats avec
+        # la mention « provisoire ».
+        box = boite_score_provisoire(prov)
+        etat = "joue"
     else:
         box = f'<span class="score avenir">{m["heure"] or "--:--"}</span>'
         etat = "avenir"
+    box = lien_feuille(m, box)
 
     date = date_courte(m.get("date"))
     if not date:
@@ -648,13 +685,39 @@ def url_feuille(m):
     la sert a l'adresse fdm.fdme.ffhandball.fr/W/A/G/V/WAGVOAU.pdf : les quatre
     premiers caracteres deviennent des dossiers. La page de la rencontre sert de
     repli quand le code manque.
+
+    Pour une feuille pas encore validee, la collecte fournit l'adresse exacte
+    qu'elle a verifiee (fdm_url, hors cache CloudFront) : c'est elle qu'on
+    utilise, sinon le navigateur pourrait tomber sur un 404 garde en cache.
     """
+    if m.get("fdm_url"):
+        return m["fdm_url"]
     code = str(m.get("fdm") or "").strip()
     if len(code) == 7:
         return "https://fdm.fdme.ffhandball.fr/" + "/".join(code[:4]) + f"/{code}.pdf"
     if m.get("id") and m.get("url"):
         return f'{m["url"]}rencontre-{m["id"]}/'
     return None
+
+
+def lien_feuille(m, contenu):
+    """Rend un contenu cliquable vers la feuille de match, quand elle existe.
+
+    La feuille est en ligne des la saisie de la table, avant la validation du
+    score : le lien doit donc s afficher des qu elle existe, pas seulement sur
+    un match dont le score est publie.
+    """
+    if not (m["joue"] or m.get("fdm_dispo")):
+        return contenu
+    cible = url_feuille(m)
+    if not cible:
+        return contenu
+    # La fleche entre dans la boite : la colonne score ne s elargit pas.
+    if contenu.endswith("</span>"):
+        contenu = contenu[:-len("</span>")] + \
+            '<span class="fleche" aria-hidden="true">&#8599;</span></span>'
+    return (f'<a class="lien-fdm" href="{cible}" target="_blank" rel="noopener"'
+            f' title="Feuille de match - nouvel onglet">{contenu}</a>')
 
 
 def ligne_weekend(m, eq):
@@ -670,11 +733,14 @@ def ligne_weekend(m, eq):
     equipes = (cote_equipe(m["domicile"], m.get("logo_dom"), cote == "domicile")
                + cote_equipe(m["exterieur"], m.get("logo_ext"), cote == "exterieur"))
 
+    prov = None if m["joue"] else score_provisoire(m)
     if m["joue"]:
         valeur = f'{m["score_dom"]}&nbsp;:&nbsp;{m["score_ext"]}'
         cls = "score" if m.get("score_valide", True) else "score code"
         note = "" if m.get("score_valide", True) else "<small>code FFHB</small>"
         score = f'<span class="{cls}">{valeur}{note}</span>'
+    elif prov:
+        score = boite_score_provisoire(prov)
     else:
         score = ""
 
@@ -683,9 +749,11 @@ def ligne_weekend(m, eq):
         detail += " / " + str(m["phase"]).replace('"', "&quot;")
 
     # Feuille de match : PDF officiel de la federation quand le code est connu,
-    # sinon la page de la rencontre. Affichee seulement sur un match joue.
+    # sinon la page de la rencontre. Affichee sur un match joue, et des que la
+    # feuille est en ligne — elle porte le score avant la validation officielle,
+    # c est elle que la federation montre le soir du match.
     fdm = ""
-    cible = url_feuille(m) if m["joue"] else None
+    cible = url_feuille(m) if (m["joue"] or m.get("fdm_dispo")) else None
     if cible:
         pdf = cible.endswith(".pdf")
         titre = ("Telecharger la feuille de match (PDF)"

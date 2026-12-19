@@ -1,0 +1,5 @@
+# Lecture de la feuille de match PDF (score provisoire avant validation).
+# La feuille FFHB est chiffree AES (mot de passe vide, extraction autorisee) :
+# pypdf s'appuie sur cryptography pour la dechiffrer.
+pypdf==6.21.4
+cryptography==51.0.1

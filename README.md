@@ -21,6 +21,28 @@ par les données officielles de [ffhandball.fr](https://www.ffhandball.fr).
    compétition, car les engagements ne listent que la phase en cours.
 4. La page, le calendrier, le JSON et le CSV sont réécrits, puis publiés.
 
+### Score et feuille de match
+
+FFHandball ne publie le score sur la page de la compétition qu'une fois la
+feuille de match **validée** par la fédération — souvent le lundi. Le jour du
+match, le score n'existe que dans la feuille électronique (PDF) que la table
+saisit ; le site de la fédération l'affiche là, pas dans le classement.
+
+La page suit donc trois moments distincts :
+
+- **le lien « Feuille de match »** apparaît dès que le PDF existe en ligne
+  (vérifié à chaque collecte, sur les rencontres passées ou du jour) : dans le
+  programme du week-end et sur la case score/heure des onglets d'équipe ;
+- **le score provisoire** est lu dans l'en-tête du PDF (première page) dès que
+  la feuille est en ligne, et affiché avec la mention « provisoire » dans le
+  week-end comme dans les résultats de l'équipe. La feuille est chiffrée par la
+  fédération : `pypdf` et `cryptography` (voir `requirements.txt`, installés par
+  le workflow) la déchiffrent sans mot de passe. L'adresse du PDF varie à chaque
+  collecte (quelques caractères encodés) pour contourner le cache CloudFront de
+  24 h et lire la dernière version ;
+- **le score officiel** remplace le provisoire dès que FFHandball l'a publié sur
+  la page de la compétition, et il est alors repris tel quel.
+
 ## Publication
 
 Voir [`deploiement/README.md`](deploiement/README.md).

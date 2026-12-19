@@ -143,6 +143,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Dependances PDF (score provisoire)
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
       - name: Collecte ffhandball.fr
         run: python suivi_handball.py
 
