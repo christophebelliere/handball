@@ -895,11 +895,23 @@ def bloc_equipe(eq, actif):
   </section>"""
 
 
+def heure_paris(horodatage):
+    """Convertit l'horodatage genere_le en heure de Paris (le runner est en UTC)."""
+    moment = datetime.fromisoformat(horodatage)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return moment.astimezone(ZoneInfo("Europe/Paris"))
+    except Exception:
+        return moment.astimezone(timezone(timedelta(hours=1)))   # repli : Paris en hiver
+
+
 def rendre_page(data):
     equipes = data["equipes"]
 
     try:
-        genere = datetime.fromisoformat(data["genere_le"])
+        genere = heure_paris(data["genere_le"])
     except Exception:
         genere = datetime.now()
 
@@ -915,11 +927,9 @@ def rendre_page(data):
 
     try:
         # genere_le est ecrit en heure du runner (UTC dans GitHub Actions) ;
-        # on l'affiche explicitement en UTC pour eviter toute ambiguite.
-        moment = datetime.fromisoformat(data["genere_le"])
-        if moment.tzinfo is not None:
-            moment = moment.astimezone(timezone.utc).replace(tzinfo=None)
-        maj = moment.strftime("%d/%m/%Y %H:%M UTC")
+        # la page l'affiche en heure de Paris, celle des matchs.
+        moment = heure_paris(data["genere_le"])
+        maj = moment.strftime("%d/%m/%Y %H:%M")
     except Exception:
         maj = data.get("genere_le", "")
 
@@ -951,7 +961,7 @@ def rendre_page(data):
         <h1>Handball</h1>
         <p>Bonsecours / Belbeuf &middot; saison 2026-2027</p>
       </div>
-      <div class="gen">MAJ {maj}</div>
+      <div class="gen" title="Heure de Paris">MAJ {maj}</div>
     </div>
     <nav class="teams">{onglets}</nav>
   </div>
