@@ -65,9 +65,9 @@
  },
  "U13M Bonsecours|2756505": {
   "date": "2026-12-19",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "15",
+  "score_ext": "20",
   "domicile": "HBC AUFFAY-TOTES 1",
   "exterieur": "E BONSECOURS/BELBEUF"
  },
@@ -113,9 +113,9 @@
  },
  "U15M Bonsecours|2757147": {
   "date": "2026-12-19",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "35",
+  "score_ext": "37",
   "domicile": "E BONSECOURS/BELBEUF",
   "exterieur": "ES AUMALE 2"
  },
@@ -353,17 +353,17 @@
  },
  "SeniorF Belbeuf|2797230": {
   "date": "2026-12-19",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "39",
+  "score_ext": "25",
   "domicile": "NEUFCHATEL HANDBALL",
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2797231": {
   "date": "2026-12-19",
-  "joue": false,
-  "score_dom": null,
-  "score_ext": null,
+  "joue": true,
+  "score_dom": "FO",
+  "score_ext": "20",
   "domicile": "A.S.L.CHEMIN VERT",
   "exterieur": "HBC BELBEUF PLATEAU EST"
  }
