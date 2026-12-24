@@ -248,7 +248,7 @@
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2691181": {
-  "date": "",
+  "date": "2027-01-23",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -256,7 +256,7 @@
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2691186": {
-  "date": "",
+  "date": "2027-01-30",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -264,7 +264,7 @@
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2691191": {
-  "date": "",
+  "date": "2027-02-06",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -272,7 +272,7 @@
   "exterieur": "GCO BIHOREL"
  },
  "SeniorF Belbeuf|2691198": {
-  "date": "",
+  "date": "2027-02-13",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -280,7 +280,7 @@
   "exterieur": "AS HARFLEUR"
  },
  "SeniorF Belbeuf|2691205": {
-  "date": "",
+  "date": "2027-03-06",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -288,7 +288,7 @@
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2691212": {
-  "date": "",
+  "date": "2027-03-13",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -296,7 +296,7 @@
   "exterieur": "ES AUMALE 2"
  },
  "SeniorF Belbeuf|2691219": {
-  "date": "",
+  "date": "2027-03-20",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -304,7 +304,7 @@
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2691226": {
-  "date": "",
+  "date": "2027-04-10",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -312,7 +312,7 @@
   "exterieur": "CJ DOUDEVILLE 1"
  },
  "SeniorF Belbeuf|2691232": {
-  "date": "",
+  "date": "2027-04-17",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -320,7 +320,7 @@
   "exterieur": "HBC BELBEUF PLATEAU EST"
  },
  "SeniorF Belbeuf|2691237": {
-  "date": "",
+  "date": "2027-05-01",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -328,7 +328,7 @@
   "exterieur": "US STEPHANAISE HB"
  },
  "SeniorF Belbeuf|2691242": {
-  "date": "",
+  "date": "2027-05-15",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -336,7 +336,7 @@
   "exterieur": "E GRAVENCHON/LILLEBONNE 2"
  },
  "SeniorF Belbeuf|2691247": {
-  "date": "",
+  "date": "2027-05-22",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -376,7 +376,7 @@
   "exterieur": "E BONSECOURS/BELBEUF"
  },
  "U15M Bonsecours|2835476": {
-  "date": "",
+  "date": "2027-01-09",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
@@ -384,11 +384,155 @@
   "exterieur": "E BONSECOURS/BELBEUF"
  },
  "SeniorF Belbeuf|2835566": {
-  "date": "",
+  "date": "2027-01-16",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
   "domicile": "AS GODERVILLE",
   "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U13M Bonsecours|2836869": {
+  "date": "2027-01-16",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF 1",
+  "exterieur": "RC BOLBEC 1"
+ },
+ "U13M Bonsecours|2836873": {
+  "date": "2027-01-30",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ES AUMALE",
+  "exterieur": "E BONSECOURS/BELBEUF 1"
+ },
+ "U13M Bonsecours|2836877": {
+  "date": "2027-02-06",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF 1",
+  "exterieur": "MONTIVILLIERS HB"
+ },
+ "U13M Bonsecours|2836879": {
+  "date": "2027-02-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF 1",
+  "exterieur": "DEVILLE MAROMME HB 1"
+ },
+ "U13M Bonsecours|2836884": {
+  "date": "2027-03-20",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "RC BOLBEC 1",
+  "exterieur": "E BONSECOURS/BELBEUF 1"
+ },
+ "U13M Bonsecours|2836888": {
+  "date": "2027-04-03",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF 1",
+  "exterieur": "ES AUMALE"
+ },
+ "U13M Bonsecours|2836892": {
+  "date": "2027-04-10",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "MONTIVILLIERS HB",
+  "exterieur": "E BONSECOURS/BELBEUF 1"
+ },
+ "U13M Bonsecours|2836894": {
+  "date": "2027-05-15",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "DEVILLE MAROMME HB 1",
+  "exterieur": "E BONSECOURS/BELBEUF 1"
+ },
+ "U15M Bonsecours|2836269": {
+  "date": "2027-01-16",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF",
+  "exterieur": "ES AUMALE 1"
+ },
+ "U15M Bonsecours|2836270": {
+  "date": "2027-01-30",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "AS GOURNAY PAYS DE BRAY HB 2",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "U15M Bonsecours|2836275": {
+  "date": "2027-02-06",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "US FORGES LES EAUX",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "U15M Bonsecours|2836276": {
+  "date": "2027-02-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF",
+  "exterieur": "AL CESAIRE LEVILLAIN HB 2"
+ },
+ "U15M Bonsecours|2836280": {
+  "date": "2027-03-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "US FECAMP 2",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "U15M Bonsecours|2836284": {
+  "date": "2027-03-20",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ES AUMALE 1",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "U15M Bonsecours|2836285": {
+  "date": "2027-04-03",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF",
+  "exterieur": "AS GOURNAY PAYS DE BRAY HB 2"
+ },
+ "U15M Bonsecours|2836290": {
+  "date": "2027-04-10",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF",
+  "exterieur": "US FORGES LES EAUX"
+ },
+ "U15M Bonsecours|2836291": {
+  "date": "2027-05-15",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "AL CESAIRE LEVILLAIN HB 2",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "U15M Bonsecours|2836295": {
+  "date": "2027-05-22",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E BONSECOURS/BELBEUF",
+  "exterieur": "US FECAMP 2"
  }
 }
