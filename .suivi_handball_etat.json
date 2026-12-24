@@ -366,5 +366,29 @@
   "score_ext": "20",
   "domicile": "A.S.L.CHEMIN VERT",
   "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U13M Bonsecours|2835450": {
+  "date": "2027-01-09",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "STADE SOTTEVILLAIS CC",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "U15M Bonsecours|2835476": {
+  "date": "",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "MONTVILLE HB",
+  "exterieur": "E BONSECOURS/BELBEUF"
+ },
+ "SeniorF Belbeuf|2835566": {
+  "date": "",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "AS GODERVILLE",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
  }
 }
