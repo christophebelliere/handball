@@ -501,6 +501,9 @@ function ordonner(p, tab){
 function appliquer(p){
   var tab = p.dataset.tab || 'avenir';
   var f = p.dataset.filtre || '*';
+  // La colonne du milieu montre l'heure a venir, le score des matchs joues.
+  var th = p.querySelector('thead th.th-score');
+  if (th) th.textContent = th.dataset[tab] || th.textContent;
   ordonner(p, tab);
   var n = 0;
   p.querySelectorAll('tbody tr[data-m]').forEach(function(tr){
@@ -930,7 +933,8 @@ def bloc_equipe(eq, actif):
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th>Date</th><th>Equipe 1</th><th style="text-align:center">Score</th>
+          <th>Date</th><th>Equipe 1</th>
+          <th class="th-score" style="text-align:center" data-avenir="Heure" data-joue="Score">Heure</th>
           <th>Equipe 2</th><th>Competition</th>
         </tr></thead>
         <tbody>{lignes}</tbody>
