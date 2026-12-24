@@ -639,11 +639,54 @@ def ligne_match(m, club):
     )
 
 
+def numero_phase(nom):
+    """Numero de phase de championnat (« ... - PHASE 2 - EXCELLENCE » -> 2)."""
+    t = sans_accents(nom or "").upper()
+    marque = "PHASE "
+    i = t.find(marque)
+    if i < 0:
+        return 0
+    j = i + len(marque)
+    k = j
+    while k < len(t) and t[k].isdigit():
+        k += 1
+    return int(t[j:k]) if k > j else 0
+
+
+def tri_classements(cl):
+    """Ordre d'affichage : championnat (phase la plus recente d'abord), puis le reste."""
+    return (ORDRE_CLASSEMENT.get(filtre_de(cl), 9), -numero_phase(cl.get("phase")))
+
+
+def etiquette_phase(cl):
+    """Libelle court de la phase d'un classement (« phase 2 - excellence »).
+
+    Le championnat de base garde son titre seul ; les phases suivantes (phase 2,
+    tour de coupe...) sont nommees pour distinguer leurs classements.
+    """
+    phase = str(cl.get("phase") or "").strip()
+    comp = str(cl.get("competition") or "").strip()
+    if not phase:
+        return ""
+    suffixe = phase
+    if comp and sans_accents(phase).upper().startswith(sans_accents(comp).upper()):
+        suffixe = phase[len(comp):].strip(" -")
+    if not suffixe or sans_accents(suffixe).upper() == sans_accents(comp).upper():
+        return ""
+    haut = sans_accents(suffixe).upper()
+    if "PREPARATOIRE" in haut:
+        return "preparation"
+    if haut.startswith("PHASE 1"):
+        return ""
+    return suffixe
+
+
 def bloc_classement(cl, club):
     nos = {sans_accents(x).upper() for x in cl.get("nos_equipes", [])}
     titre = f'<div class="cl-titre">{cl["competition"]}'
-    if "PREPARATOIRE" in (cl.get("phase") or "").upper():
-        titre += '<span class="tag">preparation</span>'
+    phase = etiquette_phase(cl)
+    if phase:
+        titre += f'<span class="tag">{phase}</span>'
     titre += "</div>"
 
     corps = []
@@ -856,13 +899,16 @@ def bloc_equipe(eq, actif):
     if absent := (not matchs):
         lignes = ""
 
-    # Championnat d'abord, puis coupe, puis phase preparatoire : c'est l'ordre
-    # de lecture attendu, et stabilite du tri conserve l'ordre d'origine a
-    # l'interieur de chaque categorie.
+    # Championnat d'abord (phase la plus recente en tete : la phase 2 en
+    # cours passe avant la phase 1), puis preparation. Les classements de
+    # coupe sont des comptes rendus de tournoi, pas un classement de saison :
+    # ils ne sont pas affiches.
     classements = "".join(
         bloc_classement(cl, club)
-        for cl in sorted(eq.get("classements", []),
-                         key=lambda cl: ORDRE_CLASSEMENT.get(filtre_de(cl), 9))
+        for cl in sorted(
+            (cl for cl in eq.get("classements", []) if filtre_de(cl) != "Coupe"),
+            key=tri_classements,
+        )
     )
     bloc_cl = f'<h3 class="h3">Classement</h3>{classements}' if classements else ""
 

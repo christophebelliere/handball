@@ -17,8 +17,10 @@ par les données officielles de [ffhandball.fr](https://www.ffhandball.fr).
    et poules (aucun identifiant n'est codé en dur).
 2. Les matchs et les classements sont lus sur `ffhandball.fr`, seule source
    faisant foi pour les scores.
-3. Les poules des tours de coupe à venir sont retrouvées via la fiche de la
-   compétition, car les engagements ne listent que la phase en cours.
+3. Les poules des tours de coupe à venir et des phases suivantes du
+   championnat (phase 2 Excellence, Honneur...) sont retrouvées via la fiche de
+   la compétition, car les engagements ne listent que la phase en cours ; seule
+   la poule où figure l'équipe suivie est retenue.
 4. La page, le calendrier, le JSON et le CSV sont réécrits, puis publiés.
 
 ### Score et feuille de match

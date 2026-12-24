@@ -347,6 +347,36 @@ def numeros_journees(html):
     return sorted(set(nums))
 
 
+def dates_journees(html):
+    """Date de debut de chaque journee (« samedi 9 janvier » du week-end prevu).
+
+    FFHB ne renseigne pas toujours la date de chaque rencontre (tournois,
+    journees pas encore horodatees) mais publie la fenetre de la journee
+    (date_debut / date_fin). Cette date sert de repli pour classer le match
+    dans le bon week-end.
+    """
+    a = composant(html, "competitions---journee-selector")
+    if not a:
+        return {}
+    brut = (a.get("poule") or {}).get("journees")
+    if not brut:
+        return {}
+    try:
+        liste = json.loads(brut) if isinstance(brut, str) else brut
+    except Exception:
+        return {}
+    out = {}
+    for j in liste:
+        try:
+            num = int(j.get("journee_numero"))
+        except (TypeError, ValueError):
+            continue
+        d = (j.get("date_debut") or "")[:10]
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+            out[num] = d
+    return out
+
+
 # ------------------------------------------------------------------ resolution des URLs
 
 _index_cache = None
@@ -519,52 +549,110 @@ def fiche_competition(competition_id):
     return _COMPETITIONS[cid]
 
 
-def poules_de_competition(competition, phases_connues=()):
-    """Tours suivants d'une competition de coupe (une phase = un tour = une poule).
+def _numero_phase(nom):
+    """Numero d'une phase de championnat (« ... - PHASE 2 - EXCELLENCE » -> 2)."""
+    m = re.search(r"\bPHASE\s+(\d+)\b", sans_accents(nom or "").upper())
+    return int(m.group(1)) if m else None
+
+
+def _poule_contient(html_poule, etiquette):
+    """Vrai si l'equipe suivie figure dans la poule (liste des equipes ou rencontres)."""
+    equipes = equipes_de(html_poule)
+    if etiquette in sans_accents(" ".join(equipes.values())).upper():
+        return True
+    for r in rencontres_de(html_poule):
+        n = (r.get("equipe1Libelle") or "") + " " + (r.get("equipe2Libelle") or "")
+        if etiquette in sans_accents(n).upper():
+            return True
+    return False
+
+
+def poules_de_competition(competition, phases_connues=(), poules_connues=(), etiquette=""):
+    """Poules des phases publiees apres les engagements de handapi.
 
     Les engagements renvoyes par handapi ne decrivent que la phase en cours :
-    quand la federation publie le tour suivant, sa poule n'apparait nulle part
-    dans les engagements. On lit donc la fiche de la competition et on ne garde
-    que les phases posterieures a la derniere phase deja connue.
-
-    L'expansion est reservee aux coupes : un championnat compte beaucoup de
-    phases et de poules, la parcourir couterait des dizaines de pages.
+    quand la federation publie le tour suivant d'une coupe ou la phase 2 d'un
+    championnat, sa poule n'apparait nulle part dans les engagements. On lit
+    donc la fiche de la competition. Les poules deja connues ont les plus
+    petits identifiants (numerotation sequentielle cote FFHB) : toute phase
+    contenant une poule plus recente est nouvelle. Pour un championnat, une
+    nouvelle phase compte plusieurs poules (Excellence, Honneur, ...) et une
+    seule est la notre : on verifie la composition de chaque poule et on ne
+    garde que celle ou figure l'equipe suivie. Le nom d'equipe peut changer
+    d'une phase a l'autre (suffixe « 1 »), d'ou le test sur l'etiquette du club.
     """
-    nom = sans_accents(competition.get("nom") or "").upper()
-    if "COUPE" not in nom:
+    if not etiquette:
         return []
     phases = fiche_competition(competition.get("id_ffhb")).get("phases") or []
 
     connues = {str(p) for p in phases_connues}
-    dernier = -1
-    for i, ph in enumerate(phases):
+    ids = []
+    for pid in poules_connues:
+        try:
+            ids.append(int(pid))
+        except (TypeError, ValueError):
+            pass
+    if not ids:
+        return []
+    seuil = max(ids)
+
+    candidates = []
+    for ph in phases:
         if str(ph.get("id_ffhb")) in connues:
-            dernier = i
+            continue
+        poules = [q for q in (ph.get("poules") or [])
+                  if str(q.get("id_ffhb") or "").isdigit()]
+        if not any(int(q["id_ffhb"]) > seuil for q in poules):
+            continue
+        candidates.append((ph, poules))
+
+    # « PHASE 2 - EXCELLENCE » et « PHASE 2 - HONNEUR » sont deux phases du
+    # meme tour : l'equipe n'est engagee que dans une seule. On regroupe les
+    # phases par numero pour ne pas parcourir inutilement tout le tour.
+    groupes = {}
+    for ph, poules in candidates:
+        num = _numero_phase(ph.get("nom"))
+        cle = ("phase", num) if num is not None else ("phase", str(ph.get("id_ffhb")))
+        groupes.setdefault(cle, []).append((ph, poules))
 
     out = []
-    for ph in phases[dernier + 1:]:
-        for poule in ph.get("poules") or []:
-            if not poule.get("id_ffhb"):
-                continue
-            out.append({
-                "poule_id": str(poule["id_ffhb"]),
-                "poule_nom": poule.get("nom"),
-                "phase": ph.get("nom"),
-                "competition": competition,
-            })
+    for lot in groupes.values():
+        trouve = False
+        for ph, poules in lot:
+            if trouve:
+                break
+            for q in poules:
+                pid = str(q["id_ffhb"])
+                url, html = resoudre_poule(pid, competition)
+                if not html or not _poule_contient(html, etiquette):
+                    continue
+                out.append({
+                    "poule_id": pid,
+                    "poule_nom": q.get("nom"),
+                    "phase": ph.get("nom"),
+                    "phase_id": str(ph.get("id_ffhb") or ""),
+                    "competition": competition,
+                    "_deja": (url, html),
+                })
+                trouve = True
+                break
     return out
 
 
 # ------------------------------------------------------------------ scraping
 
-def scraper_poule(poule_id, competition, etiquette, verbose=True):
-    url, html_poule = resoudre_poule(poule_id, competition)
+def scraper_poule(poule_id, competition, etiquette, verbose=True, deja=None):
+    if deja:
+        url, html_poule = deja
+    else:
+        url, html_poule = resoudre_poule(poule_id, competition)
     if not html_poule:
         if verbose:
             print(f"    poule {poule_id} introuvable (URL non resolue)")
         return {"matchs": [], "classement": []}
 
     equipes = equipes_de(html_poule)
+    dates_j = dates_journees(html_poule)
     nums = numeros_journees(html_poule)
     if not nums:
         nums = list(range(1, MAX_JOURNEES + 1))
@@ -588,11 +676,20 @@ def scraper_poule(poule_id, competition, etiquette, verbose=True):
         renseigne = s1 not in (None, "") and s2 not in (None, "")
         numerique = str(s1).isdigit() and str(s2).isdigit()
         joue = renseigne
+        journee = str(r.get("journeeNumero") or "")
+        date = (r.get("date") or "")[:10]
+        if not date:
+            # Date de la rencontre non publiee : repli sur le week-end prevu
+            # pour la journee (la rencontre reste sans heure).
+            try:
+                date = dates_j.get(int(journee), "")
+            except (TypeError, ValueError):
+                date = ""
         trouves[rid] = {
             "id": rid,
-            "date": (r.get("date") or "")[:10],
+            "date": date,
             "heure": (r.get("date") or "")[11:16],
-            "journee": str(r.get("journeeNumero") or ""),
+            "journee": journee,
             "domicile": n1,
             "exterieur": n2,
             "score_dom": s1 if joue else None,
@@ -659,6 +756,8 @@ def collecter():
         poules, vus = [], set()
         equipes_retenues = []
         competitions = {}  # id_ffhb -> competition vue dans les engagements
+        # etiquette de filtrage : le nom d'equipe FFHB contient en general le nom du club
+        etiquette = sans_accents(cible["club"]).upper()
 
         def retenir(p):
             if p["poule_id"] in vus:
@@ -676,14 +775,17 @@ def collecter():
                 retenir(p)
                 comp = p["competition"]
                 cle = str(comp.get("id_ffhb"))
-                competitions.setdefault(cle, {"competition": comp, "phases": set()})
+                competitions.setdefault(cle, {"competition": comp, "phases": set(),
+                                              "poules": set()})
                 if p.get("phase_id"):
                     competitions[cle]["phases"].add(p["phase_id"])
+                competitions[cle]["poules"].add(p["poule_id"])
 
-        # tours suivants des coupes : la poule du tour a venir n'est pas encore
-        # listee dans les engagements de l'equipe
+        # phases publiees apres les engagements (tours suivants de coupe, phase 2
+        # d'un championnat) : la poule n'est pas encore listee dans les engagements
         for info in competitions.values():
-            for p in poules_de_competition(info["competition"], info["phases"]):
+            for p in poules_de_competition(info["competition"], info["phases"],
+                                           info["poules"], etiquette):
                 if retenir(p):
                     print(f"    + {p['phase']} / {p['poule_nom']}"
                           f" (poule {p['poule_id']})")
@@ -692,16 +794,14 @@ def collecter():
             print("  aucune poule correspondante")
             continue
 
-        # etiquette de filtrage : le nom d'equipe FFHB contient en general le nom du club
-        etiquette = sans_accents(cible["club"]).upper()
-
         print(f"  equipes : {', '.join(sorted(set(equipes_retenues)))}")
         print(f"  {len(poules)} poule(s) :")
         for p in poules:
             print(f"    - {p['competition'].get('nom')} / {p['poule_nom']} (poule {p['poule_id']})")
 
         for p in poules:
-            res = scraper_poule(p["poule_id"], p["competition"], etiquette)
+            res = scraper_poule(p["poule_id"], p["competition"], etiquette,
+                                deja=p.get("_deja"))
             cible.setdefault("_classements", [])
             if res["classement"]:
                 cible["_classements"].append({
