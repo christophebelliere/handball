@@ -419,7 +419,8 @@ footer.pied a:hover{color:#fff}
   .panel{padding:16px 12px 18px}
   .panel-head h2{font-size:1.08rem}
   .panel-head h2 small{display:block;margin:6px 0 0;font-size:.76rem}
-  .team-tab{padding:10px 13px;font-size:.8rem}
+  /* 5 onglets sur un ecran de 390 px : un peu moins de marge laterale. */
+  .team-tab{padding:10px 9px;font-size:.8rem}
   .seg-btn{padding:7px 14px;font-size:.78rem}
 
   /* matchs : une carte par ligne */
@@ -681,6 +682,12 @@ def etiquette_phase(cl):
         return "preparation"
     if haut.startswith("PHASE 1"):
         return ""
+    if haut.startswith("PHASE "):
+        # « PHASE 2 - EXCELLENCE » : le niveau suffit (« excellence »), plus court
+        # et lisible a cote du titre sur telephone.
+        morceaux = suffixe.split(" - ", 1)
+        if len(morceaux) == 2 and morceaux[1].strip():
+            return morceaux[1].strip()
     return suffixe
 
 

@@ -31,8 +31,16 @@ from urllib.request import Request, urlopen
 
 # Equipes suivies. La selection se fait sur le NOM DE LA COMPETITION
 # (categorie + sexe), pas sur un identifiant.
+#
+# « equipes » (optionnel) restreint le suivi a des noms d'equipe precis quand
+# un club engage plusieurs equipes dans la meme categorie : le nom change
+# parfois d'une phase a l'autre (« .../BELBEUF » devient « .../BELBEUF 1 » en
+# phase 2), d'ou la liste des libelles connus.
 EQUIPES_SUIVIES = [
-    {"club": "Bonsecours", "categorie": "-13", "sexe": "M", "libelle": "U13M Bonsecours"},
+    {"club": "Bonsecours", "categorie": "-13", "sexe": "M", "libelle": "U13M Bonsecours",
+     "equipes": ["E BONSECOURS/BELBEUF", "E BONSECOURS/BELBEUF 1"]},
+    {"club": "Bonsecours", "categorie": "-13", "sexe": "M", "libelle": "U13M2 Bonsecours",
+     "equipes": ["E BONSECOURS/BELBEUF 2"]},
     {"club": "Bonsecours", "categorie": "-15", "sexe": "M", "libelle": "U15M Bonsecours"},
     {"club": "Belbeuf", "categorie": "+16", "sexe": "F", "libelle": "SeniorF Belbeuf"},
 ]
@@ -555,19 +563,23 @@ def _numero_phase(nom):
     return int(m.group(1)) if m else None
 
 
-def _poule_contient(html_poule, etiquette):
-    """Vrai si l'equipe suivie figure dans la poule (liste des equipes ou rencontres)."""
-    equipes = equipes_de(html_poule)
-    if etiquette in sans_accents(" ".join(equipes.values())).upper():
-        return True
+def _poule_contient(html_poule, attendu):
+    """Vrai si l'equipe suivie figure dans la poule (liste des equipes ou rencontres).
+
+    attendu est soit une etiquette de club (sous-chaine, cas general), soit la
+    liste des noms d'equipe exacts quand plusieurs equipes du club sont suivies
+    separement (U13M et U13M2 par exemple).
+    """
+    noms = list(equipes_de(html_poule).values())
     for r in rencontres_de(html_poule):
-        n = (r.get("equipe1Libelle") or "") + " " + (r.get("equipe2Libelle") or "")
-        if etiquette in sans_accents(n).upper():
-            return True
-    return False
+        noms += [r.get("equipe1Libelle") or "", r.get("equipe2Libelle") or ""]
+    if isinstance(attendu, (list, tuple, set)):
+        voulus = {_nom_comparable(x) for x in attendu}
+        return any(_nom_comparable(n) in voulus for n in noms)
+    return attendu in sans_accents(" ".join(noms)).upper()
 
 
-def poules_de_competition(competition, phases_connues=(), poules_connues=(), etiquette=""):
+def poules_de_competition(competition, phases_connues=(), poules_connues=(), attendu=""):
     """Poules des phases publiees apres les engagements de handapi.
 
     Les engagements renvoyes par handapi ne decrivent que la phase en cours :
@@ -581,7 +593,7 @@ def poules_de_competition(competition, phases_connues=(), poules_connues=(), eti
     garde que celle ou figure l'equipe suivie. Le nom d'equipe peut changer
     d'une phase a l'autre (suffixe « 1 »), d'ou le test sur l'etiquette du club.
     """
-    if not etiquette:
+    if not attendu:
         return []
     phases = fiche_competition(competition.get("id_ffhb")).get("phases") or []
 
@@ -624,7 +636,7 @@ def poules_de_competition(competition, phases_connues=(), poules_connues=(), eti
             for q in poules:
                 pid = str(q["id_ffhb"])
                 url, html = resoudre_poule(pid, competition)
-                if not html or not _poule_contient(html, etiquette):
+                if not html or not _poule_contient(html, attendu):
                     continue
                 out.append({
                     "poule_id": pid,
@@ -758,6 +770,10 @@ def collecter():
         competitions = {}  # id_ffhb -> competition vue dans les engagements
         # etiquette de filtrage : le nom d'equipe FFHB contient en general le nom du club
         etiquette = sans_accents(cible["club"]).upper()
+        noms_cibles = {_nom_comparable(x) for x in (cible.get("equipes") or [])}
+        # critere de presence en poule : noms exacts si le suivi porte sur une
+        # equipe precise, sinon l'etiquette du club
+        attendu = cible.get("equipes") or etiquette
 
         def retenir(p):
             if p["poule_id"] in vus:
@@ -766,26 +782,42 @@ def collecter():
             poules.append(p)
             return True
 
-        for eq in equipes:
+        def noter(cle, comp, p=None):
+            competitions.setdefault(cle, {"competition": comp, "phases": set(),
+                                          "poules": set()})
+            if p:
+                if p.get("phase_id"):
+                    competitions[cle]["phases"].add(p["phase_id"])
+                competitions[cle]["poules"].add(p["poule_id"])
+
+        # equipes du club qui portent ce suivi (toutes par defaut)
+        retenues = [eq for eq in equipes
+                    if not noms_cibles or _nom_comparable(eq.get("nom")) in noms_cibles]
+
+        for eq in retenues:
             ps = poules_de_lequipe(eq, cible)
             if not ps:
                 continue
             equipes_retenues.append(eq.get("nom"))
             for p in ps:
                 retenir(p)
-                comp = p["competition"]
-                cle = str(comp.get("id_ffhb"))
-                competitions.setdefault(cle, {"competition": comp, "phases": set(),
-                                              "poules": set()})
-                if p.get("phase_id"):
-                    competitions[cle]["phases"].add(p["phase_id"])
-                competitions[cle]["poules"].add(p["poule_id"])
+                noter(str(p["competition"].get("id_ffhb")), p["competition"], p)
+
+        # Une equipe engagee en cours de saison (2e equipe) n'est pas encore
+        # listee par handapi : les engagements des equipes soeurs du club
+        # donnent seulement les phases/poules de reference, sans etre ramenes
+        # dans ce suivi ; ensuite la fiche de la competition et le contenu de
+        # chaque poule localisent la sienne.
+        if noms_cibles:
+            for eq in equipes:
+                for p in poules_de_lequipe(eq, cible):
+                    noter(str(p["competition"].get("id_ffhb")), p["competition"], p)
 
         # phases publiees apres les engagements (tours suivants de coupe, phase 2
         # d'un championnat) : la poule n'est pas encore listee dans les engagements
         for info in competitions.values():
             for p in poules_de_competition(info["competition"], info["phases"],
-                                           info["poules"], etiquette):
+                                           info["poules"], attendu):
                 if retenir(p):
                     print(f"    + {p['phase']} / {p['poule_nom']}"
                           f" (poule {p['poule_id']})")
