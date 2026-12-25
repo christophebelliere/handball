@@ -37,10 +37,18 @@ from urllib.request import Request, urlopen
 # parfois d'une phase a l'autre (« .../BELBEUF » devient « .../BELBEUF 1 » en
 # phase 2), d'ou la liste des libelles connus.
 EQUIPES_SUIVIES = [
+    # FFHB affiche desormais les deux equipes -13 sous le meme libelle en
+    # phase 2 (« E BONSECOURS/BELBEUF (-13M DEP) ») : le niveau de la phase
+    # (EXCELLENCE pour l'equipe 1, HONNEUR pour l'equipe 2) les distingue.
     {"club": "Bonsecours", "categorie": "-13", "sexe": "M", "libelle": "U13M Bonsecours",
-     "equipes": ["E BONSECOURS/BELBEUF", "E BONSECOURS/BELBEUF 1"]},
+     "equipes": ["E BONSECOURS/BELBEUF", "E BONSECOURS/BELBEUF 1"],
+     "equipes_poules": ["E BONSECOURS/BELBEUF", "E BONSECOURS/BELBEUF 1",
+                        "E BONSECOURS/BELBEUF (-13M DEP)"],
+     "phase_filtre": "EXCELLENCE"},
     {"club": "Bonsecours", "categorie": "-13", "sexe": "M", "libelle": "U13M2 Bonsecours",
-     "equipes": ["E BONSECOURS/BELBEUF 2"]},
+     "equipes": ["E BONSECOURS/BELBEUF 2"],
+     "equipes_poules": ["E BONSECOURS/BELBEUF 2", "E BONSECOURS/BELBEUF (-13M DEP)"],
+     "phase_filtre": "HONNEUR", "sans_coupe": True},
     {"club": "Bonsecours", "categorie": "-15", "sexe": "M", "libelle": "U15M Bonsecours"},
     {"club": "Belbeuf", "categorie": "+16", "sexe": "F", "libelle": "SeniorF Belbeuf"},
     # Equipe 1 seniors masculins (Honneur regional). Les coupes sont finies
@@ -590,7 +598,8 @@ def _poule_contient(html_poule, attendu):
     return attendu in sans_accents(" ".join(noms)).upper()
 
 
-def poules_de_competition(competition, phases_connues=(), poules_connues=(), attendu=""):
+def poules_de_competition(competition, phases_connues=(), poules_connues=(), attendu="",
+                          filtre_phase=""):
     """Poules des phases publiees apres les engagements de handapi.
 
     Les engagements renvoyes par handapi ne decrivent que la phase en cours :
@@ -607,6 +616,15 @@ def poules_de_competition(competition, phases_connues=(), poules_connues=(), att
     if not attendu:
         return []
     phases = fiche_competition(competition.get("id_ffhb")).get("phases") or []
+    if filtre_phase:
+        # Filtre de niveau (EXCELLENCE / HONNEUR) pour departager deux equipes
+        # qui portent le meme libelle ; sans phase correspondante (coupe), on
+        # garde toutes les phases de la competition.
+        mot = sans_accents(filtre_phase).upper()
+        filtrees = [ph for ph in phases
+                    if mot in sans_accents(ph.get("nom") or "").upper()]
+        if filtrees:
+            phases = filtrees
 
     connues = {str(p) for p in phases_connues}
     ids = []
@@ -784,7 +802,7 @@ def collecter():
         noms_cibles = {_nom_comparable(x) for x in (cible.get("equipes") or [])}
         # critere de presence en poule : noms exacts si le suivi porte sur une
         # equipe precise, sinon l'etiquette du club
-        attendu = cible.get("equipes") or etiquette
+        attendu = cible.get("equipes_poules") or cible.get("equipes") or etiquette
 
         def retenir(p):
             if p["poule_id"] in vus:
@@ -828,7 +846,8 @@ def collecter():
         # d'un championnat) : la poule n'est pas encore listee dans les engagements
         for info in competitions.values():
             for p in poules_de_competition(info["competition"], info["phases"],
-                                           info["poules"], attendu):
+                                           info["poules"], attendu,
+                                           cible.get("phase_filtre") or ""):
                 if retenir(p):
                     print(f"    + {p['phase']} / {p['poule_nom']}"
                           f" (poule {p['poule_id']})")
