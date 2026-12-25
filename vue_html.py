@@ -128,6 +128,9 @@ def semaines_de_matchs(equipes):
     dimanche du meme week-end forment un seul bloc. Chaque entree vaut
     {"samedi": date, "jours": [(date, [(match, equipe), ...])]}.
     """
+    # Ordre de reference des equipes (ordre des onglets) : sert a departager
+    # les matchs sans horaire publie, de U13M a SeniorM.
+    ordre_equipe = {eq["libelle"]: i for i, eq in enumerate(equipes)}
     par_samedi = {}
     for eq in equipes:
         for m in eq.get("matchs", []):
@@ -143,8 +146,14 @@ def semaines_de_matchs(equipes):
         for d in (sam, sam + timedelta(days=1)):
             lot = [(m, eq) for m, eq in par_samedi[sam]
                    if m.get("date") == d.isoformat()]
-            lot.sort(key=lambda x: (x[0].get("heure") or "99:99",
-                                    x[1]["libelle"]))
+            # Horaires tous connus : ordre chronologique. S'il en manque un,
+            # on classe la journee dans l'ordre habituel des equipes (U13M,
+            # U13M2, U15M, SeniorF, SeniorM) plutot que par nom ou heure partielle.
+            if any(not x[0].get("heure") for x in lot):
+                lot.sort(key=lambda x: ordre_equipe.get(x[1]["libelle"], len(equipes)))
+            else:
+                lot.sort(key=lambda x: (x[0].get("heure") or "99:99",
+                                        ordre_equipe.get(x[1]["libelle"], len(equipes))))
             if lot:
                 jours.append((d, lot))
         if jours:
@@ -419,8 +428,10 @@ footer.pied a:hover{color:#fff}
   .panel{padding:16px 12px 18px}
   .panel-head h2{font-size:1.08rem}
   .panel-head h2 small{display:block;margin:6px 0 0;font-size:.76rem}
-  /* 5 onglets sur un ecran de 390 px : un peu moins de marge laterale. */
-  .team-tab{padding:10px 9px;font-size:.8rem}
+  /* 6 onglets sur un ecran de 390 px : marges et corps resserres pour qu'ils
+     tiennent tous sur une ligne (SeniorM reste visible). */
+  nav.teams{gap:5px}
+  .team-tab{padding:9px 5px 10px;font-size:.72rem;letter-spacing:.01em}
   .seg-btn{padding:7px 14px;font-size:.78rem}
 
   /* matchs : une carte par ligne */

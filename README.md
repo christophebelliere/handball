@@ -1,8 +1,9 @@
 # Suivi handball — Bonsecours / Belbeuf
 
-Page web, flux calendrier `.ics` et classements pour quatre équipes, alimentés
+Page web, flux calendrier `.ics` et classements pour cinq équipes, alimentés
 par les données officielles de [ffhandball.fr](https://www.ffhandball.fr). Les
-U13M ont une 2e equipe (`U13M2 Bonsecours`), suivie dans son propre onglet.
+U13M ont une 2e equipe (`U13M2 Bonsecours`) et les seniors masculins ont leur
+onglet (`SeniorM Bonsecours`, championnat Honneur régional).
 
 - `index.html` — page autonome (onglet **Week-end**, puis une par équipe)
 - `calendrier.ics` — flux à souscrire dans Outlook / Google / Apple

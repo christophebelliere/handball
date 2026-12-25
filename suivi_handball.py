@@ -43,6 +43,10 @@ EQUIPES_SUIVIES = [
      "equipes": ["E BONSECOURS/BELBEUF 2"]},
     {"club": "Bonsecours", "categorie": "-15", "sexe": "M", "libelle": "U15M Bonsecours"},
     {"club": "Belbeuf", "categorie": "+16", "sexe": "F", "libelle": "SeniorF Belbeuf"},
+    # Equipe 1 seniors masculins (Honneur regional). Les coupes sont finies
+    # pour eux (elimines) : « sans_coupe » evite de les afficher.
+    {"club": "Bonsecours", "categorie": "+16", "sexe": "M", "libelle": "SeniorM Bonsecours",
+     "equipes": ["A.S.C. BONSECOURS"], "sans_coupe": True},
 ]
 
 SAISON = "saison-2026-2027-22"
@@ -491,6 +495,8 @@ def sexe_de(nom):
 
 def competition_correspond(competition, cible):
     nom = competition.get("nom") or ""
+    if cible.get("sans_coupe") and "COUPE" in sans_accents(nom).upper():
+        return False
     cat = categorie_de(nom)
     sexe = sexe_de(nom)
 
