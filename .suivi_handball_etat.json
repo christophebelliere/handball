@@ -790,5 +790,341 @@
   "score_ext": null,
   "domicile": "A.S.C. BONSECOURS",
   "exterieur": "BRIONNE HB"
+ },
+ "U11BO Bonsecours|2708982": {
+  "date": "2026-10-03",
+  "joue": true,
+  "score_dom": "7",
+  "score_ext": "32",
+  "domicile": "NEUFCHATEL HB",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2708977": {
+  "date": "2026-09-19",
+  "joue": true,
+  "score_dom": "13",
+  "score_ext": "32",
+  "domicile": "GCO BIHOREL 2",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2708980": {
+  "date": "2026-09-26",
+  "joue": true,
+  "score_dom": "21",
+  "score_ext": "20",
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BO Bonsecours|2742160": {
+  "date": "2026-10-10",
+  "joue": true,
+  "score_dom": "8",
+  "score_ext": "22",
+  "domicile": "HBC BROTONNE LE TRAIT",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2756264": {
+  "date": "2026-12-20",
+  "joue": true,
+  "score_dom": "12",
+  "score_ext": "25",
+  "domicile": "DEVILLE MAROMME HB 1",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2756254": {
+  "date": "2026-11-07",
+  "joue": true,
+  "score_dom": "28",
+  "score_ext": "7",
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BO Bonsecours|2756256": {
+  "date": "2026-11-14",
+  "joue": true,
+  "score_dom": "3",
+  "score_ext": "39",
+  "domicile": "GCO BIHOREL 3",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2756258": {
+  "date": "2026-11-21",
+  "joue": true,
+  "score_dom": "35",
+  "score_ext": "13",
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "DEVILLE MAROMME HB 1"
+ },
+ "U11BO Bonsecours|2756260": {
+  "date": "2026-12-05",
+  "joue": true,
+  "score_dom": "21",
+  "score_ext": "24",
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2756262": {
+  "date": "2026-12-12",
+  "joue": true,
+  "score_dom": "31",
+  "score_ext": "12",
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "GCO BIHOREL 3"
+ },
+ "U11BO Bonsecours|2836465": {
+  "date": "2027-01-16",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "GCO BIHOREL 4"
+ },
+ "U11BO Bonsecours|2836469": {
+  "date": "2027-01-30",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "MONTIVILLIERS HB 1",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2836473": {
+  "date": "2027-02-06",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "AL CESAIRE LEVILLAIN HB"
+ },
+ "U11BO Bonsecours|2836475": {
+  "date": "2027-02-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "HBC AUFFAY-TOTES 2"
+ },
+ "U11BO Bonsecours|2836477": {
+  "date": "2027-03-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "US STEPHANAISE HB 1",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2836480": {
+  "date": "2027-03-20",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "GCO BIHOREL 4",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2836484": {
+  "date": "2027-04-03",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "MONTIVILLIERS HB 1"
+ },
+ "U11BO Bonsecours|2836488": {
+  "date": "2027-04-10",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "AL CESAIRE LEVILLAIN HB",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2836490": {
+  "date": "2027-05-15",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC AUFFAY-TOTES 2",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BO Bonsecours|2836492": {
+  "date": "2027-05-22",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "US STEPHANAISE HB 1"
+ },
+ "U11BO Bonsecours|2835330": {
+  "date": "2027-01-09",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "STADE SOTTEVILLAIS CC"
+ },
+ "U11BE Belbeuf|2742154": {
+  "date": "2026-10-10",
+  "joue": true,
+  "score_dom": "20",
+  "score_ext": "21",
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "US STEPHANAISE HB 1"
+ },
+ "U11BE Belbeuf|2756265": {
+  "date": "2026-12-19",
+  "joue": true,
+  "score_dom": "22",
+  "score_ext": "11",
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "GCO BIHOREL 3"
+ },
+ "U11BE Belbeuf|2756254": {
+  "date": "2026-11-07",
+  "joue": true,
+  "score_dom": "28",
+  "score_ext": "7",
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2756257": {
+  "date": "2026-11-14",
+  "joue": true,
+  "score_dom": "22",
+  "score_ext": "11",
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "DEVILLE MAROMME HB 1"
+ },
+ "U11BE Belbeuf|2756259": {
+  "date": "2026-11-21",
+  "joue": true,
+  "score_dom": "6",
+  "score_ext": "26",
+  "domicile": "GCO BIHOREL 3",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2756260": {
+  "date": "2026-12-05",
+  "joue": true,
+  "score_dom": "21",
+  "score_ext": "24",
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "ASC BONSECOURS"
+ },
+ "U11BE Belbeuf|2756263": {
+  "date": "2026-12-12",
+  "joue": true,
+  "score_dom": "9",
+  "score_ext": "15",
+  "domicile": "DEVILLE MAROMME HB 1",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2708981": {
+  "date": "2026-10-03",
+  "joue": true,
+  "score_dom": "16",
+  "score_ext": "22",
+  "domicile": "GCO BIHOREL 2",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2708978": {
+  "date": "2026-09-19",
+  "joue": true,
+  "score_dom": "20",
+  "score_ext": "17",
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "NEUFCHATEL HB"
+ },
+ "U11BE Belbeuf|2708980": {
+  "date": "2026-09-26",
+  "joue": true,
+  "score_dom": "21",
+  "score_ext": "20",
+  "domicile": "ASC BONSECOURS",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2835340": {
+  "date": "2027-01-09",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "DIEPPE UC"
+ },
+ "U11BE Belbeuf|2836586": {
+  "date": "2027-01-16",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "A MALAUNAY/LE HOULME HB"
+ },
+ "U11BE Belbeuf|2836590": {
+  "date": "2027-01-30",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "DEVILLE MAROMME HB 2",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2836592": {
+  "date": "2027-02-06",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "US STEPHANAISE HB 2"
+ },
+ "U11BE Belbeuf|2836594": {
+  "date": "2027-02-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "AL BUQUET-ELBEUF HB",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2836597": {
+  "date": "2027-03-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "CMS OISSEL 2"
+ },
+ "U11BE Belbeuf|2836601": {
+  "date": "2027-03-20",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A MALAUNAY/LE HOULME HB",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2836605": {
+  "date": "2027-04-03",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "DEVILLE MAROMME HB 2"
+ },
+ "U11BE Belbeuf|2836607": {
+  "date": "2027-04-10",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "US STEPHANAISE HB 2",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
+ },
+ "U11BE Belbeuf|2836609": {
+  "date": "2027-05-15",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC BELBEUF PLATEAU EST",
+  "exterieur": "AL BUQUET-ELBEUF HB"
+ },
+ "U11BE Belbeuf|2836612": {
+  "date": "2027-05-22",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "CMS OISSEL 2",
+  "exterieur": "HBC BELBEUF PLATEAU EST"
  }
 }
