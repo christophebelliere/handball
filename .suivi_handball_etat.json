@@ -373,7 +373,7 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "STADE SOTTEVILLAIS CC",
-  "exterieur": "E BONSECOURS/BELBEUF"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U15M Bonsecours|2835476": {
   "date": "2027-01-09",
@@ -396,7 +396,7 @@
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 1",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "RC BOLBEC 1"
  },
  "U13M Bonsecours|2836873": {
@@ -405,14 +405,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "ES AUMALE",
-  "exterieur": "E BONSECOURS/BELBEUF 1"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M Bonsecours|2836877": {
   "date": "2027-02-06",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 1",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "MONTIVILLIERS HB"
  },
  "U13M Bonsecours|2836879": {
@@ -420,7 +420,7 @@
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 1",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "DEVILLE MAROMME HB 1"
  },
  "U13M Bonsecours|2836884": {
@@ -429,14 +429,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "RC BOLBEC 1",
-  "exterieur": "E BONSECOURS/BELBEUF 1"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M Bonsecours|2836888": {
   "date": "2027-04-03",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 1",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "ES AUMALE"
  },
  "U13M Bonsecours|2836892": {
@@ -445,7 +445,7 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "MONTIVILLIERS HB",
-  "exterieur": "E BONSECOURS/BELBEUF 1"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M Bonsecours|2836894": {
   "date": "2027-05-15",
@@ -453,7 +453,7 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "DEVILLE MAROMME HB 1",
-  "exterieur": "E BONSECOURS/BELBEUF 1"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U15M Bonsecours|2836269": {
   "date": "2027-01-16",
@@ -541,14 +541,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "RTE DIEPPE/ARQUES 2",
-  "exterieur": "E BONSECOURS/BELBEUF 2"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M2 Bonsecours|2837094": {
   "date": "2027-01-30",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 2",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "NEUFCHATEL HB 2"
  },
  "U13M2 Bonsecours|2837098": {
@@ -557,14 +557,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "AS GOURNAY PAYS DE BRAY HB",
-  "exterieur": "E BONSECOURS/BELBEUF 2"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M2 Bonsecours|2837102": {
   "date": "2027-02-13",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 2",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "ST NICOLAS D&#039;ALIERMONT HBC"
  },
  "U13M2 Bonsecours|2837105": {
@@ -573,14 +573,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "E BLANGY/FOUCARMONT",
-  "exterieur": "E BONSECOURS/BELBEUF 2"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M2 Bonsecours|2837106": {
   "date": "2027-03-20",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 2",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "RTE DIEPPE/ARQUES 2"
  },
  "U13M2 Bonsecours|2837109": {
@@ -589,14 +589,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "NEUFCHATEL HB 2",
-  "exterieur": "E BONSECOURS/BELBEUF 2"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M2 Bonsecours|2837113": {
   "date": "2027-04-10",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 2",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "AS GOURNAY PAYS DE BRAY HB"
  },
  "U13M2 Bonsecours|2837117": {
@@ -605,14 +605,14 @@
   "score_dom": null,
   "score_ext": null,
   "domicile": "ST NICOLAS D&#039;ALIERMONT HBC",
-  "exterieur": "E BONSECOURS/BELBEUF 2"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M2 Bonsecours|2837120": {
   "date": "2027-05-22",
   "joue": false,
   "score_dom": null,
   "score_ext": null,
-  "domicile": "E BONSECOURS/BELBEUF 2",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "E BLANGY/FOUCARMONT"
  },
  "SeniorM Bonsecours|2622844": {
