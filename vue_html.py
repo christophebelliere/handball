@@ -433,7 +433,7 @@ footer.pied a:hover{color:#fff}
   /* Les onglets d'equipe restent cote a cote sur une seule ligne et defilent
      horizontalement au doigt pour atteindre les derniers (U11BO, U11BE). */
   nav.teams{display:flex;gap:8px;overflow-x:auto}
-  .team-tab{flex:none;padding:10px 13px;font-size:.8rem}
+  .team-tab{flex:none;padding:10px 9px;font-size:.8rem}
   .seg-btn{padding:7px 14px;font-size:.78rem}
 
   /* matchs : une carte par ligne */
