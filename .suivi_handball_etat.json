@@ -5,14 +5,14 @@
   "score_dom": "11",
   "score_ext": "28",
   "domicile": "AL BUQUET-ELBEUF HB",
-  "exterieur": "E BONSECOURS/BELBEUF"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M Bonsecours|2742112": {
   "date": "2026-10-10",
   "joue": true,
   "score_dom": "29",
   "score_ext": "13",
-  "domicile": "E BONSECOURS/BELBEUF",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "MONTVILLE HB"
  },
  "U13M Bonsecours|2707021": {
@@ -20,7 +20,7 @@
   "joue": true,
   "score_dom": "35",
   "score_ext": "19",
-  "domicile": "E BONSECOURS/BELBEUF",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "US STEPHANAISE HB"
  },
  "U13M Bonsecours|2707017": {
@@ -29,14 +29,14 @@
   "score_dom": "14",
   "score_ext": "23",
   "domicile": "QUEVILLY-COURONNE HB",
-  "exterieur": "E BONSECOURS/BELBEUF"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M Bonsecours|2707018": {
   "date": "2026-09-26",
   "joue": true,
   "score_dom": "34",
   "score_ext": "3",
-  "domicile": "E BONSECOURS/BELBEUF",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "AL BUQUET-ELBEUF HB"
  },
  "U13M Bonsecours|2756495": {
@@ -45,14 +45,14 @@
   "score_dom": "23",
   "score_ext": "23",
   "domicile": "GCO BIHOREL 2",
-  "exterieur": "E BONSECOURS/BELBEUF"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U13M Bonsecours|2756499": {
   "date": "2026-11-21",
   "joue": true,
   "score_dom": "26",
   "score_ext": "16",
-  "domicile": "E BONSECOURS/BELBEUF",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "HBC AUFFAY-TOTES 1"
  },
  "U13M Bonsecours|2756501": {
@@ -60,7 +60,7 @@
   "joue": true,
   "score_dom": "14",
   "score_ext": "17",
-  "domicile": "E BONSECOURS/BELBEUF",
+  "domicile": "E BONSECOURS/BELBEUF (-13M DEP)",
   "exterieur": "GCO BIHOREL 2"
  },
  "U13M Bonsecours|2756505": {
@@ -69,7 +69,7 @@
   "score_dom": "15",
   "score_ext": "20",
   "domicile": "HBC AUFFAY-TOTES 1",
-  "exterieur": "E BONSECOURS/BELBEUF"
+  "exterieur": "E BONSECOURS/BELBEUF (-13M DEP)"
  },
  "U15M Bonsecours|2757139": {
   "date": "2026-11-14",
