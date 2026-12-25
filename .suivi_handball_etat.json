@@ -614,5 +614,181 @@
   "score_ext": null,
   "domicile": "E BONSECOURS/BELBEUF 2",
   "exterieur": "E BLANGY/FOUCARMONT"
+ },
+ "SeniorM Bonsecours|2622844": {
+  "date": "2027-01-09",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "E VAL DE REUIL LOUVIERS HB 2"
+ },
+ "SeniorM Bonsecours|2622788": {
+  "date": "2026-09-19",
+  "joue": true,
+  "score_dom": "35",
+  "score_ext": "33",
+  "domicile": "DEVILLE MAROMME HB 2",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622793": {
+  "date": "2026-09-26",
+  "joue": true,
+  "score_dom": "19",
+  "score_ext": "37",
+  "domicile": "STADE VALERIQUAIS HB 3",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622800": {
+  "date": "2026-10-03",
+  "joue": true,
+  "score_dom": "29",
+  "score_ext": "30",
+  "domicile": "E LILLEBONNE GRAVENCHON GONFREVILLE 2",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622807": {
+  "date": "2026-10-10",
+  "joue": true,
+  "score_dom": "33",
+  "score_ext": "24",
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "AL BUQUET-ELBEUF HB"
+ },
+ "SeniorM Bonsecours|2622814": {
+  "date": "2026-11-07",
+  "joue": true,
+  "score_dom": "35",
+  "score_ext": "28",
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "HBC GAILLON AUBEVOYE"
+ },
+ "SeniorM Bonsecours|2622821": {
+  "date": "2026-11-14",
+  "joue": true,
+  "score_dom": "29",
+  "score_ext": "25",
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "HBC ROUMOIS 2"
+ },
+ "SeniorM Bonsecours|2622828": {
+  "date": "2026-11-28",
+  "joue": true,
+  "score_dom": "25",
+  "score_ext": "31",
+  "domicile": "US GRAVIGNY MISEREY SPORTS HB",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622834": {
+  "date": "2026-12-05",
+  "joue": true,
+  "score_dom": "34",
+  "score_ext": "30",
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "CA LISIEUX HB"
+ },
+ "SeniorM Bonsecours|2622839": {
+  "date": "2026-12-12",
+  "joue": true,
+  "score_dom": "30",
+  "score_ext": "36",
+  "domicile": "A MALAUNAY/LE HOULME HB",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622849": {
+  "date": "2027-01-23",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "BRIONNE HB",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622854": {
+  "date": "2027-01-30",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "DEVILLE MAROMME HB 2"
+ },
+ "SeniorM Bonsecours|2622859": {
+  "date": "2027-02-06",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "STADE VALERIQUAIS HB 3"
+ },
+ "SeniorM Bonsecours|2622866": {
+  "date": "2027-02-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "E LILLEBONNE GRAVENCHON GONFREVILLE 2"
+ },
+ "SeniorM Bonsecours|2622873": {
+  "date": "2027-03-06",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "AL BUQUET-ELBEUF HB",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622880": {
+  "date": "2027-03-13",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC GAILLON AUBEVOYE",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622887": {
+  "date": "2027-03-20",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "HBC ROUMOIS 2",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622894": {
+  "date": "2027-04-03",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "US GRAVIGNY MISEREY SPORTS HB"
+ },
+ "SeniorM Bonsecours|2622900": {
+  "date": "2027-04-17",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "CA LISIEUX HB",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622905": {
+  "date": "2027-05-01",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "A MALAUNAY/LE HOULME HB"
+ },
+ "SeniorM Bonsecours|2622910": {
+  "date": "2027-05-15",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "E VAL DE REUIL LOUVIERS HB 2",
+  "exterieur": "A.S.C. BONSECOURS"
+ },
+ "SeniorM Bonsecours|2622915": {
+  "date": "2027-05-22",
+  "joue": false,
+  "score_dom": null,
+  "score_ext": null,
+  "domicile": "A.S.C. BONSECOURS",
+  "exterieur": "BRIONNE HB"
  }
 }
