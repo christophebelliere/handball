@@ -133,6 +133,8 @@ def semaines_de_matchs(equipes):
     ordre_equipe = {eq["libelle"]: i for i, eq in enumerate(equipes)}
     par_samedi = {}
     for eq in equipes:
+        if eq.get("hors_weekend"):
+            continue
         for m in eq.get("matchs", []):
             try:
                 d = datetime.strptime(m.get("date") or "", "%Y-%m-%d").date()
@@ -428,10 +430,10 @@ footer.pied a:hover{color:#fff}
   .panel{padding:16px 12px 18px}
   .panel-head h2{font-size:1.08rem}
   .panel-head h2 small{display:block;margin:6px 0 0;font-size:.76rem}
-  /* 6 onglets sur un ecran de 390 px : marges et corps resserres pour qu'ils
-     tiennent tous sur une ligne (SeniorM reste visible). */
-  nav.teams{gap:5px}
-  .team-tab{padding:9px 5px 10px;font-size:.72rem;letter-spacing:.01em}
+  /* Les onglets d'equipe restent cote a cote sur une seule ligne et defilent
+     horizontalement au doigt pour atteindre les derniers (U11BO, U11BE). */
+  nav.teams{display:flex;gap:8px;overflow-x:auto}
+  .team-tab{flex:none;padding:10px 13px;font-size:.8rem}
   .seg-btn{padding:7px 14px;font-size:.78rem}
 
   /* matchs : une carte par ligne */

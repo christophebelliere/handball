@@ -158,7 +158,7 @@ jobs:
           taille = os.path.getsize("index.html")
           print(f"{n} matchs, page de {taille} octets, "
                 f"{len(d['equipes'])} equipes")
-          if n < 10 or taille < 20000 or len(d["equipes"]) != 5:
+          if n < 10 or taille < 20000 or len(d["equipes"]) != 7:
               sys.exit("collecte incomplete : publication annulee, "
                        "le site en ligne reste intact")
           PY

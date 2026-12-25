@@ -47,6 +47,11 @@ EQUIPES_SUIVIES = [
     # pour eux (elimines) : « sans_coupe » evite de les afficher.
     {"club": "Bonsecours", "categorie": "+16", "sexe": "M", "libelle": "SeniorM Bonsecours",
      "equipes": ["A.S.C. BONSECOURS"], "sans_coupe": True},
+    # U11 : onglets dedies mais exclus de l'onglet Week-end (hors_weekend).
+    {"club": "Bonsecours", "categorie": "-11", "sexe": "M", "libelle": "U11BO Bonsecours",
+     "hors_weekend": True},
+    {"club": "Belbeuf", "categorie": "-11", "sexe": "M", "libelle": "U11BE Belbeuf",
+     "hors_weekend": True},
 ]
 
 SAISON = "saison-2026-2027-22"
@@ -985,6 +990,7 @@ def exporter_json(matchs):
             "club": cible["club"],
             "categorie": cible["categorie"],
             "sexe": cible["sexe"],
+            "hors_weekend": bool(cible.get("hors_weekend")),
             "logo": logo_local(cible.get("_logo")),
             "matchs": [
                 {
