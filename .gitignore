@@ -3,8 +3,10 @@
 # Fichiers generes : ils contiennent tous un horodatage de generation
 # (DTSTAMP du .ics, genere_le du .json) et changeraient a chaque collecte,
 # soit 8 commits par jour sans interet. Ils sont reconstruits a chaque run.
-# Seul .suivi_handball_etat.json est versionne : il sert aux alertes
-# "nouveau match / score mis a jour" d'une execution a l'autre.
+# Seuls .suivi_handball_etat.json et .handapi_sauvegarde.json sont versionnes :
+# le premier sert aux alertes "nouveau match / score mis a jour", le second
+# garde les poules et equipes decouvertes via handapi pour continuer a
+# collecter sur ffhandball.fr quand handapi est indisponible.
 index.html
 matchs.json
 calendrier.ics

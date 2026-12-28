@@ -1,0 +1,371 @@
+{
+ "version": 1,
+ "maj": "2026-12-28T19:27:35+01:00",
+ "cibles": {
+  "U13M Bonsecours": {
+   "logo": "logos/2024-08-21-58a11b0c-1d13-4285-a9f6-899cae5a14e2.webp",
+   "equipes": [
+    "E BONSECOURS/BELBEUF (-13M DEP)"
+   ],
+   "poules": [
+    {
+     "poule_id": "195285",
+     "poule_nom": "POULE 5",
+     "phase": "-13 MASCULINS CHAMPIONNAT 76 - PHASE PREPARATOIRE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32965",
+      "nom": "-13 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198079",
+     "poule_nom": "TOUR 1 - TOURNOI 2",
+     "phase": "-13 MASCULINS COUPE 76 - TOUR 1 (TOURNOIS)",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33487",
+      "nom": "-13 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198405",
+     "poule_nom": "POULE 3",
+     "phase": "-13 MASCULINS CHAMPIONNAT 76 - PHASE 1 - BRASSAGE CONFIRME",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32965",
+      "nom": "-13 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204635",
+     "poule_nom": "TROPHEE G.SENCE",
+     "phase": "-13 MASCULINS COUPE 76 - TOUR 2",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33487",
+      "nom": "-13 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204681",
+     "poule_nom": "POULE 2",
+     "phase": "-13 MASCULINS CHAMPIONNAT 76 - PHASE 2 - EXCELLENCE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32965",
+      "nom": "-13 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    }
+   ]
+  },
+  "U13M2 Bonsecours": {
+   "logo": "logos/2024-08-21-58a11b0c-1d13-4285-a9f6-899cae5a14e2.webp",
+   "equipes": [
+    "E BONSECOURS/BELBEUF (-13M DEP)"
+   ],
+   "poules": [
+    {
+     "poule_id": "204687",
+     "poule_nom": "POULE 3",
+     "phase": "-13 MASCULINS CHAMPIONNAT 76 - PHASE 2 - HONNEUR",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32965",
+      "nom": "-13 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    }
+   ]
+  },
+  "U15M Bonsecours": {
+   "logo": "logos/2024-08-21-58a11b0c-1d13-4285-a9f6-899cae5a14e2.webp",
+   "equipes": [
+    "E BONSECOURS/BELBEUF",
+    "E BONSECOURS/BELBEUF (-15M DEP)"
+   ],
+   "poules": [
+    {
+     "poule_id": "195240",
+     "poule_nom": "POULE 3",
+     "phase": "-15 MASCULINS CHAMPIONNAT 76 - PHASE PREPARATOIRE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32964",
+      "nom": "-15 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198076",
+     "poule_nom": "TOUR 1",
+     "phase": "-15 MASCULINS COUPE 76 - TOUR 1",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33486",
+      "nom": "-15 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198423",
+     "poule_nom": "POULE 6",
+     "phase": "-15 MASCULINS CHAMPIONNAT 76 - PHASE 1 - BRASSAGE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32964",
+      "nom": "-15 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204641",
+     "poule_nom": "TROPHEE G.SENCE",
+     "phase": "-15 MASCULINS COUPE 76 - TOUR 2",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33486",
+      "nom": "-15 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204660",
+     "poule_nom": "POULE 2",
+     "phase": "-15 MASCULINS CHAMPIONNAT 76 - PHASE 2 - EXCELLENCE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32964",
+      "nom": "-15 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    }
+   ]
+  },
+  "SeniorF Belbeuf": {
+   "logo": "logos/2024-06-08-f45b7068-7fc4-4a25-845f-a092eb4f21b5.webp",
+   "equipes": [
+    "HBC BELBEUF PLATEAU EST"
+   ],
+   "poules": [
+    {
+     "poule_id": "193912",
+     "poule_nom": "TOUR 1",
+     "phase": "+16 COUPE FEMININES 76 - TOUR 1",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32852",
+      "nom": "+16 COUPE FEMININES 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "193958",
+     "poule_nom": "POULE UNIQUE",
+     "phase": "+16 1ERE DIV FEMININE 76",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32859",
+      "nom": "+16 1ERE DIV FEMININE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "196378",
+     "poule_nom": "1ER TOUR",
+     "phase": "CDF DEP FEM (1° TOUR)",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33243",
+      "nom": "COUPE DE FRANCE CAISSE D'EPARGNE DEPARTEMENTALE FEMININE 2026-2027",
+      "niveau": "coupe-de-france"
+     }
+    },
+    {
+     "poule_id": "199600",
+     "poule_nom": "2° TOUR",
+     "phase": "CDF DEP FEM (2° TOUR)",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33243",
+      "nom": "COUPE DE FRANCE CAISSE D'EPARGNE DEPARTEMENTALE FEMININE 2026-2027",
+      "niveau": "coupe-de-france"
+     }
+    },
+    {
+     "poule_id": "201967",
+     "poule_nom": "TOURNOI 32",
+     "phase": "CDF DEP FEM (3° TOUR)",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33243",
+      "nom": "COUPE DE FRANCE CAISSE D'EPARGNE DEPARTEMENTALE FEMININE 2026-2027",
+      "niveau": "coupe-de-france"
+     }
+    },
+    {
+     "poule_id": "204646",
+     "poule_nom": "TOUR 2",
+     "phase": "+16 COUPE FEMININES 76 - TOUR 2",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32852",
+      "nom": "+16 COUPE FEMININES 76",
+      "niveau": "departemental"
+     }
+    }
+   ]
+  },
+  "SeniorM Bonsecours": {
+   "logo": "logos/2024-08-21-58a11b0c-1d13-4285-a9f6-899cae5a14e2.webp",
+   "equipes": [
+    "A.S.C. BONSECOURS"
+   ],
+   "poules": [
+    {
+     "poule_id": "190297",
+     "poule_nom": "POULE C",
+     "phase": "+16ANS MASCULIN HONNEUR",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "32322",
+      "nom": "+16ANS MASCULIN HONNEUR",
+      "niveau": "regional"
+     }
+    }
+   ]
+  },
+  "U11BO Bonsecours": {
+   "logo": "logos/2024-08-21-58a11b0c-1d13-4285-a9f6-899cae5a14e2.webp",
+   "equipes": [
+    "ASC BONSECOURS"
+   ],
+   "poules": [
+    {
+     "poule_id": "195403",
+     "poule_nom": "POULE 8",
+     "phase": "-11 MASCULINS CHAMPIONNAT 76 - PHASE PREPARATOIRE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33077",
+      "nom": "-11 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198084",
+     "poule_nom": "TOUR 1",
+     "phase": "-11 MASCULINS COUPE 76 - TOUR 1",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33488",
+      "nom": "-11 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198346",
+     "poule_nom": "POULE 7",
+     "phase": "-11 MASCULINS CHAMPIONNAT 76 - PHASE 1 - BRASSAGE DEBUTANT",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33077",
+      "nom": "-11 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204617",
+     "poule_nom": "TROPHEE G.SENCE",
+     "phase": "-11 MASCULINS COUPE 76 - TOUR 2",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33488",
+      "nom": "-11 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204668",
+     "poule_nom": "POULE 1",
+     "phase": "-11 MASCULINS CHAMPIONNAT 76 - PHASE 2 - PRE-EXCELLENCE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33077",
+      "nom": "-11 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    }
+   ]
+  },
+  "U11BE Belbeuf": {
+   "logo": "logos/2024-06-08-f45b7068-7fc4-4a25-845f-a092eb4f21b5.webp",
+   "equipes": [
+    "HBC BELBEUF PLATEAU EST"
+   ],
+   "poules": [
+    {
+     "poule_id": "195403",
+     "poule_nom": "POULE 8",
+     "phase": "-11 MASCULINS CHAMPIONNAT 76 - PHASE PREPARATOIRE",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33077",
+      "nom": "-11 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198084",
+     "poule_nom": "TOUR 1",
+     "phase": "-11 MASCULINS COUPE 76 - TOUR 1",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33488",
+      "nom": "-11 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "198346",
+     "poule_nom": "POULE 7",
+     "phase": "-11 MASCULINS CHAMPIONNAT 76 - PHASE 1 - BRASSAGE DEBUTANT",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33077",
+      "nom": "-11 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204619",
+     "poule_nom": "CONSOLANTE",
+     "phase": "-11 MASCULINS COUPE 76 - TOUR 2",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33488",
+      "nom": "-11 MASCULINS COUPE 76",
+      "niveau": "departemental"
+     }
+    },
+    {
+     "poule_id": "204673",
+     "poule_nom": "POULE 3",
+     "phase": "-11 MASCULINS CHAMPIONNAT 76 - PHASE 2 - HONNEUR",
+     "phase_id": "",
+     "competition": {
+      "id_ffhb": "33077",
+      "nom": "-11 MASCULINS CHAMPIONNAT 76",
+      "niveau": "departemental"
+     }
+    }
+   ]
+  }
+ }
+}

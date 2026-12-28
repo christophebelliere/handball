@@ -30,7 +30,8 @@ contient qu'un `CNAME` vers Pages. Mail, SPF, DMARC et wildcard sont intacts.
 statique.
 
 Ne partent jamais en ligne : les scripts `.py`, l'état de suivi
-`.suivi_handball_etat.json`, le cache `ffhb_poules_index.json`.
+`.suivi_handball_etat.json`, la sauvegarde des découvertes handapi
+`.handapi_sauvegarde.json`, le cache `ffhb_poules_index.json`.
 
 ## Architecture
 
@@ -116,9 +117,11 @@ Le doublon est neutralisé par le job **`fraicheur`**, exécuté en premier : si
 collecte ; un déclenchement manuel accidentel ne relance rien. En cas de doute
 (site injoignable), on collecte — un run de trop vaut mieux qu'une page figée.
 
-Si le site partenaire (handapi, ffhandball) est momentanément indisponible, la
-collecte est réessayée, puis la publication est sautée sans faire échouer le
-run : le site en ligne reste intact et aucun mail d'échec n'est envoyé.
+Si handapi est momentanément indisponible, la collecte reprend la dernière
+découverte sauvegardée dans `.handapi_sauvegarde.json` (club, équipes, poules,
+phases) et continue normalement sur ffhandball.fr. Si ffhandball lui-même ne
+répond plus, la publication est sautée sans faire échouer le run : le site en
+ligne reste intact et aucun mail d'échec n'est envoyé.
 
 ### Le samedi après-midi et soir
 

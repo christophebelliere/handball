@@ -18,7 +18,10 @@ Week-end.
 ## Fonctionnement
 
 1. `handapi.fr` sert uniquement à découvrir les clubs, équipes, compétitions
-   et poules (aucun identifiant n'est codé en dur).
+   et poules (aucun identifiant n'est codé en dur). Chaque découverte réussie
+   est sauvegardée dans `.handapi_sauvegarde.json` (versionné) : si handapi est
+   indisponible, la collecte reprend cette sauvegarde et continue à lire
+   ffhandball.fr.
 2. Les matchs et les classements sont lus sur `ffhandball.fr`, seule source
    faisant foi pour les scores.
 3. Les poules des tours de coupe à venir et des phases suivantes du

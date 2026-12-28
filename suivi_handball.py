@@ -78,6 +78,10 @@ FICHIER_JSON = os.path.join(SORTIE, "matchs.json")
 FICHIER_ICS = os.path.join(SORTIE, "calendrier.ics")
 FICHIER_HTML = os.path.join(SORTIE, "index.html")
 FICHIER_ETAT = os.path.join(DOSSIER, ".suivi_handball_etat.json")
+# Sauvegarde des decouvertes handapi (club, equipes, poules, phases) : permet
+# de continuer a collecter sur ffhandball.fr quand handapi est indisponible.
+# Versionnee comme l'etat de suivi.
+FICHIER_SAUVEGARDE = os.path.join(DOSSIER, ".handapi_sauvegarde.json")
 FICHIER_INDEX = os.path.join(DOSSIER, "ffhb_poules_index.json")
 DOSSIER_LOGOS = os.path.join(SORTIE, "logos")
 
@@ -155,9 +159,15 @@ def logo_local(fichier, taille=128):
     return LOGOS[fichier]
 
 
+_HANDAPI_HS = False
+
+
 def handapi(path, essais=3):
     """Appel handapi avec reprise : le service peut etre lent ou indisponible
     quelques secondes, un delai depasse ne doit pas faire echouer la collecte."""
+    global _HANDAPI_HS
+    if _HANDAPI_HS:
+        raise URLError("handapi indisponible (deja en echec sur cette collecte)")
     derniere = None
     for essai in range(essais):
         try:
@@ -171,7 +181,73 @@ def handapi(path, essais=3):
             derniere = e
         if essai + 1 < essais:
             time.sleep(3 * (essai + 1))
+    # Inutile de refaire patienter chaque cible : les suivantes passeront
+    # directement par la sauvegarde.
+    _HANDAPI_HS = True
     raise derniere
+
+
+_SAUVEGARDE = None
+_sauvegarde_modifiee = False
+
+
+def charger_sauvegarde():
+    """Charge la sauvegarde des decouvertes handapi (poules, equipes, logo)."""
+    global _SAUVEGARDE
+    if _SAUVEGARDE is None:
+        try:
+            with open(FICHIER_SAUVEGARDE, encoding="utf-8") as f:
+                _SAUVEGARDE = json.load(f)
+        except Exception:
+            _SAUVEGARDE = {}
+        if not isinstance(_SAUVEGARDE, dict):
+            _SAUVEGARDE = {}
+        if not isinstance(_SAUVEGARDE.get("cibles"), dict):
+            _SAUVEGARDE["cibles"] = {}
+    return _SAUVEGARDE
+
+
+def enregistrer_sauvegarde(cible, logo, equipes_retenues, poules):
+    """Met a jour la sauvegarde d'une cible apres une decouverte handapi reussie."""
+    global _sauvegarde_modifiee
+    sv = charger_sauvegarde()
+    entree = {
+        "logo": logo,
+        "equipes": sorted(set(equipes_retenues or [])),
+        "poules": [
+            {
+                "poule_id": str(p["poule_id"]),
+                "poule_nom": p.get("poule_nom"),
+                "phase": p.get("phase"),
+                "phase_id": str(p.get("phase_id") or ""),
+                "competition": {
+                    "id_ffhb": str((p.get("competition") or {}).get("id_ffhb") or ""),
+                    "nom": (p.get("competition") or {}).get("nom"),
+                    "niveau": (p.get("competition") or {}).get("niveau"),
+                },
+            }
+            for p in poules
+        ],
+    }
+    if sv["cibles"].get(cible["libelle"]) != entree:
+        sv["cibles"][cible["libelle"]] = entree
+        sv["maj"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        _sauvegarde_modifiee = True
+
+
+def sauver_sauvegarde():
+    """Ecrit la sauvegarde sur disque si elle a change (fichier versionne)."""
+    global _sauvegarde_modifiee
+    if _SAUVEGARDE is None or not _sauvegarde_modifiee:
+        return
+    try:
+        tmp = FICHIER_SAUVEGARDE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(_SAUVEGARDE, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, FICHIER_SAUVEGARDE)
+        _sauvegarde_modifiee = False
+    except Exception as e:
+        print(f"  sauvegarde handapi non ecrite : {e}")
 
 
 # ------------------------------------------------------------------ ffhb
@@ -794,79 +870,110 @@ def scraper_poule(poule_id, competition, etiquette, verbose=True, deja=None):
     }
 
 
+def _decouvrir_cible(cible, etiquette):
+    """Interroge handapi : club, equipes, engagements, phases -> poules a lire."""
+    club = trouver_club(cible["club"])
+    if not club:
+        raise RuntimeError(f"club {cible['club']} introuvable sur handapi")
+    cid = club.get("id_ffhb")
+    if not club.get("logo_club"):
+        club = {**club, **(handapi(f"/v1/clubs/{cid}").get("data") or {})}
+    logo = club.get("logo_club")
+    print(f"  club : {club.get('nom')} (id_ffhb={cid})")
+
+    equipes = equipes_du_club(cid)
+    poules, vus = [], set()
+    equipes_retenues = []
+    competitions = {}  # id_ffhb -> competition vue dans les engagements
+    noms_cibles = {_nom_comparable(x) for x in (cible.get("equipes") or [])}
+    # critere de presence en poule : noms exacts si le suivi porte sur une
+    # equipe precise, sinon l'etiquette du club
+    attendu = cible.get("equipes_poules") or cible.get("equipes") or etiquette
+
+    def retenir(p):
+        if p["poule_id"] in vus:
+            return False
+        vus.add(p["poule_id"])
+        poules.append(p)
+        return True
+
+    def noter(cle, comp, p=None):
+        competitions.setdefault(cle, {"competition": comp, "phases": set(),
+                                      "poules": set()})
+        if p:
+            if p.get("phase_id"):
+                competitions[cle]["phases"].add(p["phase_id"])
+            competitions[cle]["poules"].add(p["poule_id"])
+
+    # equipes du club qui portent ce suivi (toutes par defaut)
+    retenues = [eq for eq in equipes
+                if not noms_cibles or _nom_comparable(eq.get("nom")) in noms_cibles]
+
+    for eq in retenues:
+        ps = poules_de_lequipe(eq, cible)
+        if not ps:
+            continue
+        equipes_retenues.append(eq.get("nom"))
+        for p in ps:
+            retenir(p)
+            noter(str(p["competition"].get("id_ffhb")), p["competition"], p)
+
+    # Une equipe engagee en cours de saison (2e equipe) n'est pas encore
+    # listee par handapi : les engagements des equipes soeurs du club
+    # donnent seulement les phases/poules de reference, sans etre ramenes
+    # dans ce suivi ; ensuite la fiche de la competition et le contenu de
+    # chaque poule localisent la sienne.
+    if noms_cibles:
+        for eq in equipes:
+            for p in poules_de_lequipe(eq, cible):
+                noter(str(p["competition"].get("id_ffhb")), p["competition"], p)
+
+    # phases publiees apres les engagements (tours suivants de coupe, phase 2
+    # d'un championnat) : la poule n'est pas encore listee dans les engagements
+    for info in competitions.values():
+        for p in poules_de_competition(info["competition"], info["phases"],
+                                       info["poules"], attendu,
+                                       cible.get("phase_filtre") or ""):
+            if retenir(p):
+                print(f"    + {p['phase']} / {p['poule_nom']}"
+                      f" (poule {p['poule_id']})")
+
+    return logo, equipes_retenues, poules
+
+
 def collecter():
     resultat = []
     for cible in EQUIPES_SUIVIES:
         print(f"\n=== {cible['libelle']} ===")
-        club = trouver_club(cible["club"])
-        if not club:
-            print(f"  club '{cible['club']}' introuvable")
-            continue
-        cid = club.get("id_ffhb")
-        if not club.get("logo_club"):
-            club = {**club, **(handapi(f"/v1/clubs/{cid}").get("data") or {})}
-        cible["_logo"] = club.get("logo_club")
-        print(f"  club : {club.get('nom')} (id_ffhb={cid})")
-
-        equipes = equipes_du_club(cid)
-        poules, vus = [], set()
-        equipes_retenues = []
-        competitions = {}  # id_ffhb -> competition vue dans les engagements
         # etiquette de filtrage : le nom d'equipe FFHB contient en general le nom du club
         etiquette = sans_accents(cible["club"]).upper()
-        noms_cibles = {_nom_comparable(x) for x in (cible.get("equipes") or [])}
-        # critere de presence en poule : noms exacts si le suivi porte sur une
-        # equipe precise, sinon l'etiquette du club
-        attendu = cible.get("equipes_poules") or cible.get("equipes") or etiquette
+        try:
+            logo, equipes_retenues, poules = _decouvrir_cible(cible, etiquette)
+        except Exception as erreur:
+            # handapi indisponible : on reprend la derniere decouverte connue
+            # (poules, equipes, logo) et on continue a lire ffhandball.fr.
+            sv = charger_sauvegarde()["cibles"].get(cible["libelle"])
+            if not sv or not sv.get("poules"):
+                raise
+            print(f"  handapi indisponible ({erreur}) : sauvegarde utilisee "
+                  f"({len(sv['poules'])} poules)")
+            logo = sv.get("logo")
+            equipes_retenues = list(sv.get("equipes") or [])
+            poules = [
+                {
+                    "poule_id": str(p["poule_id"]),
+                    "poule_nom": p.get("poule_nom"),
+                    "phase": p.get("phase"),
+                    "phase_id": p.get("phase_id") or "",
+                    "competition": p.get("competition") or {},
+                }
+                for p in sv["poules"]
+            ]
+        else:
+            if poules:
+                enregistrer_sauvegarde(cible, logo, equipes_retenues, poules)
 
-        def retenir(p):
-            if p["poule_id"] in vus:
-                return False
-            vus.add(p["poule_id"])
-            poules.append(p)
-            return True
-
-        def noter(cle, comp, p=None):
-            competitions.setdefault(cle, {"competition": comp, "phases": set(),
-                                          "poules": set()})
-            if p:
-                if p.get("phase_id"):
-                    competitions[cle]["phases"].add(p["phase_id"])
-                competitions[cle]["poules"].add(p["poule_id"])
-
-        # equipes du club qui portent ce suivi (toutes par defaut)
-        retenues = [eq for eq in equipes
-                    if not noms_cibles or _nom_comparable(eq.get("nom")) in noms_cibles]
-
-        for eq in retenues:
-            ps = poules_de_lequipe(eq, cible)
-            if not ps:
-                continue
-            equipes_retenues.append(eq.get("nom"))
-            for p in ps:
-                retenir(p)
-                noter(str(p["competition"].get("id_ffhb")), p["competition"], p)
-
-        # Une equipe engagee en cours de saison (2e equipe) n'est pas encore
-        # listee par handapi : les engagements des equipes soeurs du club
-        # donnent seulement les phases/poules de reference, sans etre ramenes
-        # dans ce suivi ; ensuite la fiche de la competition et le contenu de
-        # chaque poule localisent la sienne.
-        if noms_cibles:
-            for eq in equipes:
-                for p in poules_de_lequipe(eq, cible):
-                    noter(str(p["competition"].get("id_ffhb")), p["competition"], p)
-
-        # phases publiees apres les engagements (tours suivants de coupe, phase 2
-        # d'un championnat) : la poule n'est pas encore listee dans les engagements
-        for info in competitions.values():
-            for p in poules_de_competition(info["competition"], info["phases"],
-                                           info["poules"], attendu,
-                                           cible.get("phase_filtre") or ""):
-                if retenir(p):
-                    print(f"    + {p['phase']} / {p['poule_nom']}"
-                          f" (poule {p['poule_id']})")
-
+        cible["_logo"] = logo
         if not poules:
             print("  aucune poule correspondante")
             continue
@@ -1194,6 +1301,7 @@ def main():
     print("=" * 104)
 
     matchs = collecter()
+    sauver_sauvegarde()
 
     # Garde-fou : si ffhandball.fr ne repond plus correctement, mieux vaut ne
     # rien ecrire du tout que publier une page vide qui ecraserait la bonne.

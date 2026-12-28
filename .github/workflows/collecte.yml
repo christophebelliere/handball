@@ -28,6 +28,7 @@ on:
   push:
     paths-ignore:
       - ".suivi_handball_etat.json"
+      - ".handapi_sauvegarde.json"
       - "logos/**"
 
 permissions:
@@ -210,7 +211,7 @@ jobs:
           message="Etat de suivi $(date -u '+%Y-%m-%d %H:%M') UTC"
 
           sauver() {
-            git add -A .suivi_handball_etat.json logos || return 1
+            git add -A .suivi_handball_etat.json .handapi_sauvegarde.json logos || return 1
             if git diff --staged --quiet; then
               echo "Aucun changement de donnees."
               return 0
