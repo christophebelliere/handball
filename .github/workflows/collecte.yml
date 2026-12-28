@@ -147,9 +147,16 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: Collecte ffhandball.fr
+        id: collecte
+        # Un site partenaire (handapi, ffhandball) peut etre momentanement
+        # indisponible. Dans ce cas rien n est publie et le site en ligne reste
+        # intact ; inutile de faire echouer le run (et d envoyer un mail) : on
+        # saute simplement la publication, la prochaine collecte reessaiera.
+        continue-on-error: true
         run: python suivi_handball.py
 
       - name: Controle de coherence
+        if: steps.collecte.outcome == 'success'
         run: |
           python - <<'PY'
           import json, os, sys
@@ -164,12 +171,14 @@ jobs:
           PY
 
       - name: Construction de dist/
+        if: steps.collecte.outcome == 'success'
         run: bash deploiement/construire.sh
 
       # --------------------------------------------------- Cloudflare Pages
       # Seule destination depuis la bascule DNS du 19/11/2026. Un echec ici
       # doit faire echouer le run : plus de filet IONOS derriere.
       - name: Deploiement Cloudflare Pages
+        if: steps.collecte.outcome == 'success'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -190,6 +199,7 @@ jobs:
             --commit-dirty=true
 
       - name: Sauvegarde des donnees dans le depot
+        if: steps.collecte.outcome == 'success'
         # Deux collectes peuvent encore se chevaucher (filet GitHub en retard,
         # partir manuel pendant une collecte Cloudflare). La seconde poussait
         # alors un commit en retard : le push etait refuse et le run passait au
@@ -253,6 +263,7 @@ jobs:
       # dernier : un echec ici ne prive de rien, la publication et la sauvegarde
       # de l etat sont deja faites.
       - name: Deploiement du declencheur
+        if: steps.collecte.outcome == 'success'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -265,4 +276,8 @@ jobs:
             echo "en plus de Cloudflare Pages > Edit." >&2
             exit 1
           fi
+      - name: Collecte interrompue (site inchange)
+        if: steps.collecte.outcome != 'success'
+        run: |
+          echo "::warning::Collecte FFHandball interrompue (site indisponible) : publication sautee, le site en ligne reste intact. La prochaine collecte reessaiera."
 # acteur : christophebelliere (identite du commit)

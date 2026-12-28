@@ -55,8 +55,10 @@ Voir [`deploiement/README.md`](deploiement/README.md).
 
 La collecte tourne dans GitHub Actions (`.github/workflows/collecte.yml`) et
 publie sur **Cloudflare Pages**, servi par <https://handball.belliere.fr>. Si la
-collecte est incomplète (site FFHandball indisponible), rien n'est publié et la
-version en ligne reste intacte.
+collecte est incomplète (site FFHandball ou handapi indisponible), rien n'est
+publié et la version en ligne reste intacte. Les appels handapi sont réessayés
+et une collecte interrompue par une panne réseau ne fait pas échouer le run :
+la publication est simplement sautée jusqu'à la prochaine, sans mail d'échec.
 
 Cadence : toutes les 3 h, plus un passage toutes les 30 min le samedi après-midi
 quand une équipe joue. Le planificateur est un déclencheur Cloudflare, qui part à

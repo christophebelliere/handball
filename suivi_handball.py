@@ -155,8 +155,23 @@ def logo_local(fichier, taille=128):
     return LOGOS[fichier]
 
 
-def handapi(path):
-    return json.loads(http_get(HANDAPI + path, timeout=45))
+def handapi(path, essais=3):
+    """Appel handapi avec reprise : le service peut etre lent ou indisponible
+    quelques secondes, un delai depasse ne doit pas faire echouer la collecte."""
+    derniere = None
+    for essai in range(essais):
+        try:
+            return json.loads(http_get(HANDAPI + path, timeout=25))
+        except HTTPError as e:
+            # Une 404 (ressource absente) est une vraie reponse : inutile de reessayer.
+            if 400 <= e.code < 500:
+                raise
+            derniere = e
+        except Exception as e:
+            derniere = e
+        if essai + 1 < essais:
+            time.sleep(3 * (essai + 1))
+    raise derniere
 
 
 # ------------------------------------------------------------------ ffhb
