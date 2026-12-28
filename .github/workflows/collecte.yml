@@ -1,22 +1,15 @@
 name: Collecte FFHandball
 
-# Toutes les 3 h, par le Worker Cloudflare « declencheur » :
+# Un seul planificateur : le Worker Cloudflare « declencheur ». Il appelle
+# workflow_dispatch a heure fixe :
 #
 #   01:42 UTC  Worker « declencheur » -> 03:42 a Paris en hiver
 #   04:42 UTC  Worker « declencheur » -> 06:42 a Paris en hiver
 #   ...
 #
-# GitHub ne garde qu un filet de securite, un passage par jour a 06:17 UTC. Le
-# job « fraicheur » le laisse sortir en quelques secondes quand le Worker a
-# collecte a 04:42 (donnees de moins de 2 h) ; il ne collecte donc que si le
-# Worker a manque son tour.
-#
-# GitHub tournait aussi toutes les 3 h. Ses declenchements arrivent souvent en
-# retard (01:55 au lieu de 01:17, 22:43 au lieu de 22:17) et tombaient parfois
-# pendant une collecte Cloudflare : l enregistrement de l etat perdait alors la
-# course, le run passait au rouge et envoyait un mail d echec — alors que la page
-# etait deja publiee. Un seul passage quotidien supprime ce chevauchement, tout
-# en gardant un filet si le Worker disparait ou se met en pause.
+# Aucun declencheur planifie cote GitHub (pas de « schedule ») : ses runs
+# arrivaient en retard ou sautes. Le job « fraicheur » neutralise les doublons
+# (declenchement manuel, deux passages rapproches).
 #
 # Le samedi, le Worker ajoute un passage toutes les 30 min de 10 h a 22 h 37 UTC.
 # Seuls ceux qui tombent entre 12 h et minuit, heure de Paris, collectent vraiment
@@ -28,10 +21,6 @@ on:
         description: "Collecter meme si les donnees en ligne sont recentes"
         type: boolean
         default: false
-  # Filet de securite : un seul passage par jour, entre deux collectes du Worker
-  # (04:42 et 07:42). S il ne fait rien, il reussit quand meme et n alerte pas.
-  schedule:
-    - cron: "17 6 * * *"
   # Un push de code publie tout de suite : sans ce declencheur, une correction
   # attendait la collecte suivante (jusqu'a 3 h) avant d'etre en ligne. Les
   # commits d'etat faits par le workflow ne relancent rien, seules les donnees
@@ -200,8 +189,8 @@ jobs:
 
       - name: Sauvegarde des donnees dans le depot
         if: steps.collecte.outcome == 'success'
-        # Deux collectes peuvent encore se chevaucher (filet GitHub en retard,
-        # partir manuel pendant une collecte Cloudflare). La seconde poussait
+        # Deux collectes peuvent encore se chevaucher (deux declenchements
+        # rapproches du Worker, depart manuel). La seconde poussait
         # alors un commit en retard : le push etait refuse et le run passait au
         # rouge, alors que la page etait deja publiee. On repart donc de la
         # version distante et on reapplique notre etat, qui est le plus recent ;

@@ -61,8 +61,9 @@ et une collecte interrompue par une panne réseau ne fait pas échouer le run :
 la publication est simplement sautée jusqu'à la prochaine, sans mail d'échec.
 
 Cadence : toutes les 3 h, plus un passage toutes les 30 min le samedi après-midi
-quand une équipe joue. Le planificateur est un déclencheur Cloudflare, qui part à
-l'heure dite là où les exécutions planifiées de GitHub sautent ou arrivent en
-retard ; GitHub ne garde qu'un passage quotidien de secours. Un garde-fou de
+quand une équipe joue. Le seul planificateur est le déclencheur Cloudflare, qui
+part à l'heure dite là où les exécutions planifiées de GitHub sautent ou
+arrivent en retard ; il n'y a plus de `schedule` côté GitHub. Un push de code
+déclenche aussi une collecte pour publier tout de suite. Un garde-fou de
 fraîcheur empêche les collectes en double. Aucune machine personnelle n'est
 nécessaire.

@@ -18,10 +18,9 @@ workers_dev = true
 [observability]
 enabled = true
 
-# Le Worker est le planificateur principal : toutes les 3 h. Cote GitHub il ne
-# reste qu un passage quotidien de securite (06:17 UTC), que le garde-fou de
-# fraicheur du workflow laisse sortir sans rien faire quand les donnees en ligne
-# ont moins de 2 h : il ne collecte donc que si un passage du Worker a manque.
+# Le Worker est le seul planificateur : toutes les 3 h. Il n y a plus de
+# declencheur planifie cote GitHub ; le garde-fou de fraicheur du workflow
+# neutralise les declenchements en double ou manuels.
 #
 # Deuxieme cron, le samedi seulement : toutes les 30 min de 10 h a 22 h 37 UTC.
 # Le job « fraicheur » ne retient que celles qui tombent entre 12 h et minuit
